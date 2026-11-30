@@ -2,6 +2,24 @@
 
 A static portfolio for Roshan B with a grounded public knowledge base, an optional free-feed Live Shelf page, a Curiosity Lab, a playable 3D Neon Drift side quest, and an optional OpenRouter AI layer.
 
+## Preview
+
+**Live demo:** [roshanpharoah.github.io/portfolio-ai-twin](https://roshanpharoah.github.io/portfolio-ai-twin/)  
+**Visual demo:** [the whole site in one page](https://roshanpharoah.github.io/portfolio-ai-twin/preview/) — a live desktop/mobile frame, a full-page snapshot, and links into every side room.
+
+| Desktop hero | Mobile |
+| --- | --- |
+| ![Desktop hero](preview/desktop-hero.png) | ![Mobile hero](preview/mobile-hero.png) |
+
+<details>
+<summary><strong>Full-page snapshot</strong> (every section, top to bottom)</summary>
+
+[![Full-page screenshot of the portfolio](preview/desktop-full.png)](preview/desktop-full.png)
+
+</details>
+
+The orbit story is the **◎ Orbit story** button in the hero and the **◎ Orbit** link in the footer. It opens “Beyond the Code”, a six-scene orbital field note built as an isolated custom element.
+
 ## What is included
 
 - `index.html`: the portfolio, certificate wall, chat UI, Curiosity Lab entry point, a Neon Drift teaser, and a compact action nav that also opens the optional shelf. A small moon/sun control beside or above the nav adds a persisted daylight theme; dark remains the default.
@@ -12,6 +30,9 @@ A static portfolio for Roshan B with a grounded public knowledge base, an option
 - `articles/index.html`: the optional standalone Live AI and Tech Shelf. It is reachable from the compact `AI Shelf` action in the top nav but stays out of the page flow so the portfolio remains the focus.
 - `articles.js`: the shelf logic. It reads free, keyless Hacker News and DEV Community feeds, filters AI and tech, caches for 15 minutes, and falls back to a static reading list.
 - `playground/`: the Curiosity Lab experiments, responsive styles, and a page-specific snowfall atmosphere with a pause control and reduced-motion support.
+- `beyond/`: “Beyond the Code”, the six-scene orbital field note. It is an isolated custom element with its own shadow-root styles, and opens from the floating orbit switch, the hero **Orbit story** button, or the footer **Orbit** link.
+- `atlas/`: the offline World Atlas, an orbital map view reachable from the footer **Atlas** link or the `G` shortcut.
+- `preview/`: the visual demo. It embeds the live portfolio in desktop and mobile frames, shows the full-page snapshot, and links to the demos, game, lab and shelf.
 - `rag/`: the structured public knowledge source, BM25 retrieval engine, build validation, evaluation tests, and system prompt.
 - `server.mjs`: a zero-dependency Node server that serves the portfolio and proxies `/api/chat` to OpenRouter.
 - `api/status.json`: the static fallback status file. It keeps a static deployment on the local RAG path.
@@ -141,7 +162,12 @@ The RAG suite covers retrieval, modes, follow-ups, privacy, unknown preferences,
 
 ## Deployment
 
-For the static fallback, deploy `index.html`, the `demos/` folder, the `articles/` folder, `articles.js`, `rag/knowledge-public.js`, `rag/rag-core.js`, `api/status.json`, `api/articles.json`, the `playground/` folder, and the `game/` folder (including its vendored `game/vendor/three.module.min.js`) to any static host. The game and demos must be served over HTTP rather than opened directly from disk because some pages use relative assets and browser APIs. The optional Live Shelf works on GitHub Pages because it calls free public feeds directly and needs no secret.
+For the static fallback, deploy `index.html`, the `demos/` folder, the `articles/` folder, `articles.js`, `rag/knowledge-public.js`, `rag/rag-core.js`, `api/status.json`, `api/articles.json`, the `playground/` folder, the `game/` folder (including its vendored `game/vendor/three.module.min.js`), the `beyond/` folder, the `atlas/` folder, and the `preview/` folder to any static host. The game and demos must be served over HTTP rather than opened directly from disk because some pages use relative assets and browser APIs. The optional Live Shelf works on GitHub Pages because it calls free public feeds directly and needs no secret.
+
+The repository includes a GitHub Pages workflow at `.github/workflows/pages.yml`. It publishes the static portfolio and the `preview/` visual demo on every push to `main`. The deployed URLs are:
+
+- Portfolio: `https://roshanpharoah.github.io/portfolio-ai-twin/`
+- Visual demo: `https://roshanpharoah.github.io/portfolio-ai-twin/preview/`
 
 For the AI layer, deploy the repository to a Node host, set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in the host environment, and set `HOST=0.0.0.0` if required. A static-only host cannot keep an API key secret.
 

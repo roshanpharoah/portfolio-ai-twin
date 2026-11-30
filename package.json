@@ -3,6 +3,7 @@
   "private": true,
   "version": "2.2.0",
   "description": "Static portfolio with a local RAG fallback, a free-feed Articles shelf, and an optional OpenRouter proxy.",
+  "homepage": "https://roshanpharoah.github.io/portfolio-ai-twin/",
   "scripts": {
     "start": "node server.mjs",
     "build:rag": "node rag/build.mjs",

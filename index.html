@@ -119,28 +119,66 @@
   .step-btn b { color: #6366f1; margin-right: .5rem; }
   .step-btn:hover, .step-btn.on { border-color: #22d3ee; color: #e2e8f0; background: rgba(34,211,238,.08); }
   .step-btn.on b { color: #22d3ee; }
-  /* robot — calm, purposeful flight */
-  #bot { position: fixed; left: 0; bottom: 6px; width: 86px; z-index: 55; pointer-events: none; will-change: transform; }
+  /* Bit keeps to a calm, purposeful flight path. */
+  #bot { position: fixed; left: 0; bottom: 6px; width: 86px; z-index: 55; pointer-events: none; will-change: transform; transition: opacity .35s ease; }
+  #bot.obscured { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
   #bot-svg { --jet: .35; --trail: 0; display: block; width: 100%; height: auto; overflow: visible; pointer-events: auto;
-    transform-origin: 50% 50%; }
+    transform-origin: 50% 50%; opacity: 0; transition: opacity .65s ease; }
+  #bot-svg.bot-ready { opacity: 1; }
   #bot-main { transform-box: fill-box; transform-origin: 50% 48%; will-change: transform; }
   #bot-bubble { position: absolute; bottom: 100%; left: 0; margin-bottom: 4px; width: max-content; max-width: 210px; padding: .5rem .75rem;
     border-radius: 14px 14px 14px 4px; background: rgba(15,23,42,.94); border: 1px solid rgba(34,211,238,.4); color: #e2e8f0;
     font: 500 .8rem/1.35 'Space Grotesk', sans-serif; opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .25s, transform .25s;
     pointer-events: none; box-shadow: 0 10px 30px -10px rgba(34,211,238,.45); }
   #bot-bubble.show { opacity: 1; transform: none; }
+  #bot-bubble.obscured { opacity: 0; visibility: hidden; }
   #bot-bubble.right { left: auto; right: 0; border-radius: 14px 14px 4px 14px; }
+  #bot-bubble.side { top: calc(100% + 6px); bottom: auto; margin: 0; }
+  #bot-bubble.side.left { left: 0; right: auto; border-radius: 4px 14px 14px 14px; }
+  #bot-bubble.side.right { left: auto; right: 0; border-radius: 14px 4px 14px 14px; }
+  #bot-bubble.below { top: calc(100% + 4px); bottom: auto; margin: 0; }
+  #bot-bubble.below.right { border-radius: 14px 4px 14px 14px; }
+  @media (min-width: 640px) {
+    #bot-bubble.chat-left { left: auto; right: calc(100% + 10px); top: 8px; bottom: auto; margin: 0; border-radius: 14px 14px 4px 14px; }
+  }
   .limb { transform-box: fill-box; transform-origin: 50% 5%; }
   #head { transform-box: fill-box; transform-origin: 50% 100%; }
-  #eyesHappy, #eyesSleep, #zzz { opacity: 0; transition: opacity .15s; }
+  #eyesHappy, #eyesSleep, #zzz, #brows, #blush, #mouthO, #mouthFlat, #mouthSmirk { opacity: 0; transition: opacity .18s; }
   #eyeShape { transform-box: fill-box; transform-origin: center; transition: transform .12s; }
+  #browL, #browR, #blush ellipse { transform-box: fill-box; transform-origin: center; transition: transform .3s ease, opacity .25s; }
   #bot-svg.blink #eyeShape { transform: scaleY(.1); }
-  #bot-svg.m-happy #eyes, #bot-svg.m-sleep #eyes { opacity: 0; }
-  #bot-svg.m-happy #eyesHappy { opacity: 1; }
+  #bot-svg.m-happy #eyes, #bot-svg.m-sleep #eyes, #bot-svg.m-soft #eyes, #bot-svg.m-proud #eyes { opacity: 0; }
+  #bot-svg.m-happy #eyesHappy, #bot-svg.m-soft #eyesHappy, #bot-svg.m-proud #eyesHappy { opacity: 1; }
   #bot-svg.m-sleep #eyesSleep, #bot-svg.m-sleep #zzz { opacity: 1; }
   #bot-svg.m-wow #eyeShape { transform: scale(1.35); }
+  #bot-svg.m-wow #mouth { opacity: 0; }
+  #bot-svg.m-wow #mouthO { opacity: 1; }
   #bot-svg.m-think #ant, #bot-svg.m-think #core { fill: #fbbf24; }
+  #bot-svg.m-think #mouth, #bot-svg.m-concern #mouth, #bot-svg.m-proud #mouth { opacity: 0; }
+  #bot-svg.m-think #mouthFlat, #bot-svg.m-concern #mouthFlat { opacity: 1; }
+  #bot-svg.m-proud #mouthSmirk { opacity: 1; }
+  #bot-svg.m-curious #brows, #bot-svg.m-think #brows, #bot-svg.m-proud #brows, #bot-svg.m-concern #brows, #bot-svg.m-soft #brows { opacity: .8; }
+  #bot-svg.m-curious #browR { transform: translateY(-1px) rotate(-10deg); }
+  #bot-svg.m-curious #browL { transform: translateY(1px) rotate(4deg); }
+  #bot-svg.m-think #browL { transform: rotate(12deg); }
+  #bot-svg.m-think #browR { transform: rotate(-12deg); }
+  #bot-svg.m-concern #browL { transform: rotate(-13deg); }
+  #bot-svg.m-concern #browR { transform: rotate(13deg); }
+  #bot-svg.m-proud #browL { transform: translateY(-1px) rotate(5deg); }
+  #bot-svg.m-proud #browR { transform: translateY(-1px) rotate(-5deg); }
+  #bot-svg.m-soft #brows { opacity: .45; }
+  #bot-svg.m-soft #blush, #bot-svg.m-proud #blush, #bot-svg.m-happy #blush { opacity: .45; }
+  #bot-svg.m-proud #core { fill: #34d399; }
+  #bot-emote { pointer-events: none; }
+  .emote { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .emote-heart path { fill: #fb7185; stroke: #fecdd3; stroke-width: 1; }
+  .emote-spark path { fill: #67e8f9; stroke: #cffafe; stroke-width: .8; }
+  .emote-question text { font: 700 12px 'JetBrains Mono', monospace; fill: #fbbf24; paint-order: stroke; stroke: #020617; stroke-width: 2.4px; }
+  #bot-svg.emote-heart #emote-heart { animation: botEmoteHeart 1.05s ease-out forwards; }
+  #bot-svg.emote-spark #emote-spark { animation: botEmoteSpark .95s ease-out forwards; }
+  #bot-svg.emote-question #emote-question { animation: botEmoteQuestion 1.15s ease-out forwards; }
   #core { animation: pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  #ant { animation: antPulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   #zzz text { font: 700 11px 'JetBrains Mono', monospace; fill: #67e8f9; animation: zz 2s ease-in-out infinite; }
   #zzz text:nth-child(2) { animation-delay: .6s; font-size: 8px; }
   .jet { transform-box: fill-box; transform-origin: 50% 0%; transform: scaleY(var(--jet)); }
@@ -148,10 +186,22 @@
   #flight-trail { opacity: var(--trail); }
   #bot-shadow { transform-box: fill-box; transform-origin: center; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+  @keyframes antPulse { 0%,100% { opacity: .72; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.12); } }
   @keyframes zz { 0% { transform: translate(0,6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(8px,-10px); opacity: 0; } }
-  @media (max-width: 640px) { #bot { width: 64px; } }
+  @keyframes botEmoteHeart { 0% { opacity: 0; transform: translateY(6px) scale(.45); } 20% { opacity: 1; } 70% { opacity: 1; transform: translateY(-4px) scale(1); } 100% { opacity: 0; transform: translateY(-11px) scale(1.06); } }
+  @keyframes botEmoteSpark { 0% { opacity: 0; transform: scale(.2) rotate(-20deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.35) rotate(8deg); } }
+  @keyframes botEmoteQuestion { 0% { opacity: 0; transform: translateY(4px) scale(.6); } 22% { opacity: 1; } 75% { opacity: 1; transform: translateY(-5px) scale(1); } 100% { opacity: 0; transform: translateY(-9px) scale(1); } }
+  @media (max-width: 1023px) {
+    #bot { width: 48px; }
+    #bot-bubble { max-width: 176px; font-size: .74rem; padding: .42rem .62rem; }
+    #bot-bubble.right { right: 5px; }
+  }
+  @media (max-width: 360px) { #bot { width: 40px; } }
+  @media (min-width: 768px) { #bot.home-rail #bot-bubble { max-width: 138px; } }
   @media (prefers-reduced-motion: reduce) {
-    #core, #zzz text { animation: none; }
+    #core, #ant, #zzz text { animation: none; }
+    #bot, #bot-svg { transition: none; }
+    .emote { animation: none !important; opacity: 0 !important; }
     .jet { transform: scaleY(.4); }
     #flight-trail { opacity: 0; }
   }
@@ -210,6 +260,8 @@
   #av-eyes { animation: avBlink 5.6s infinite; transform-box: fill-box; transform-origin: center; }
   .av-orbit { transform-origin: 230px 262px; animation: avSpin 70s linear infinite; }
   .av-orbit-rev { transform-origin: 230px 262px; animation: avSpin 46s linear infinite reverse; }
+  .av-orbit-dot { transform-origin: 230px 262px; animation: avSpin 26s linear infinite; }
+  .av-orbit-dot.rev { animation: avSpin 38s linear infinite reverse; }
   .av-twinkle { animation: avTwinkle 3.4s ease-in-out infinite; }
   .av-twinkle.d2 { animation-delay: 1.2s; }
   .av-twinkle.d3 { animation-delay: 2.1s; }
@@ -232,7 +284,7 @@
     .av-chip-3 { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #av-person, #av-head, #av-torso, #av-eyes, .av-orbit, .av-orbit-rev, .av-twinkle, .av-chip, .avatar-status i { animation: none !important; }
+    #av-person, #av-head, #av-torso, #av-eyes, .av-orbit, .av-orbit-rev, .av-orbit-dot, .av-twinkle, .av-chip, .avatar-status i { animation: none !important; }
     .avatar-flip { transition: none !important; }
   }
 
@@ -320,6 +372,10 @@
   .msg { max-width: 88%; padding: .65rem .85rem; border-radius: 1rem; font-size: .88rem; line-height: 1.5; }
   .msg p + p { margin-top: .5rem; }
   .msg.bot { align-self: flex-start; background: rgba(30,41,59,.8); border: 1px solid rgba(148,163,184,.15); border-bottom-left-radius: .3rem; }
+  .msg.bot.is-typing { display: flex; align-items: center; gap: .55rem; }
+  .msg.bot.is-typing .typing-label { white-space: nowrap; }
+  .typing-label { font: 400 .62rem 'JetBrains Mono', monospace; color: #94a3b8; letter-spacing: .01em; }
+  html.light .typing-label { color: #64748b; }
   .msg.me { align-self: flex-end; background: linear-gradient(135deg,#4f46e5,#0891b2); color: white; border-bottom-right-radius: .3rem; }
   .srcs { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .55rem; }
   .src { font: 400 .66rem 'JetBrains Mono', monospace; color: #64748b; border: 1px dashed #334155; border-radius: 9999px; padding: .1rem .5rem; }
@@ -332,8 +388,8 @@
   .chat-modebar .privacy-note { margin-left: auto; font: 400 .56rem 'JetBrains Mono', monospace; color: #475569; white-space: nowrap; }
   .mode-tag { font: 500 .58rem 'JetBrains Mono', monospace; color: #94a3b8; border: 1px solid rgba(148,163,184,.25); border-radius: 9999px; padding: .1rem .45rem; text-transform: uppercase; letter-spacing: .06em; }
   @media (max-width: 360px) { .chat-modebar .privacy-note { display: none; } }
-  .dots span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 9999px; background: #67e8f9; animation: dot 1s infinite; }
-  .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+  .dots > span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 9999px; background: #67e8f9; animation: dot 1s infinite; }
+  .dots > span:nth-child(2) { animation-delay: .15s; } .dots > span:nth-child(3) { animation-delay: .3s; }
   @keyframes dot { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
   #sound-hint { position: fixed; top: 78px; right: 16px; z-index: 55; font: 400 .72rem 'JetBrains Mono', monospace; padding: .5rem .8rem; border-radius: .75rem;
     background: rgba(15,23,42,.9); border: 1px solid rgba(34,211,238,.4); color: #67e8f9; opacity: 0; transform: translateY(-6px); transition: all .4s; pointer-events: none; }
@@ -530,7 +586,7 @@
   html.light #chat-input::placeholder { color: #7b8797; }
   html.light #chat-close { color: #64748b; }
   html.light #chat-close:hover { color: #0f172a; }
-  html.light .dots span { background: #0e7490; }
+  html.light .dots > span { background: #0e7490; }
   html.light .mode-tag { color: #526174; border-color: rgba(100,116,139,.25); }
   html.light #bot-bubble { background: rgba(255,252,246,.97); border-color: rgba(8,145,178,.35); color: #243147;
     box-shadow: 0 12px 30px -14px rgba(30,41,59,.35); }
@@ -571,9 +627,9 @@
       <a class="nav-link hover:text-neon-cyan transition" href="#contact">Contact</a>
     </div>
     <div class="flex items-center gap-2 nav-actions">
-      <a href="playground/index.html" class="nav-btn" style="border-color:rgba(52,211,153,.45);color:#6ee7b7" title="Curiosity Lab: six interactive experiments" data-bot="The lab is through there. Six experiments, no backend.">✦ Lab</a>
-      <a href="game/index.html" class="nav-btn" style="border-color:rgba(34,211,238,.45);color:#67e8f9" title="Play Neon Drift" data-bot="Full 3D, 60fps target, all generated in code. Go on, launch a run.">▶ Game</a>
-      <a href="articles/index.html" class="nav-btn" style="border-color:rgba(129,140,248,.5);color:#c7d2fe" title="Live AI &amp; Tech Shelf" aria-label="Live AI and Tech Shelf" data-bot="A live shelf of AI and tech links, refreshed from public feeds.">◈ <span class="nav-shelf-long">AI Shelf</span><span class="nav-shelf-short">AI</span></a>
+      <a href="playground/index.html" class="nav-btn" style="border-color:rgba(52,211,153,.45);color:#6ee7b7" title="Curiosity Lab: six interactive experiments" data-bot="The lab is where he plays. Six experiments, no backend.">✦ Lab</a>
+      <a href="game/index.html" class="nav-btn" style="border-color:rgba(34,211,238,.45);color:#67e8f9" title="Play Neon Drift" data-bot="Need a breather? Neon Drift is his. Built from scratch.">▶ Game</a>
+      <a href="articles/index.html" class="nav-btn" style="border-color:rgba(129,140,248,.5);color:#c7d2fe" title="Live AI &amp; Tech Shelf" aria-label="Live AI and Tech Shelf" data-bot="A fresh shelf of AI and tech. No doom-scrolling required.">◈ <span class="nav-shelf-long">AI Shelf</span><span class="nav-shelf-short">AI</span></a>
       <button id="ask-btn" class="nav-btn" style="border-color:rgba(99,102,241,.6);color:#c7d2fe" title="Ask my notes" aria-label="Ask my notes">✦ <span class="nav-ask-long">Ask my notes</span><span class="nav-ask-short">Notes</span></button>
     </div>
   </div>
@@ -607,12 +663,13 @@
       <div class="hero-item mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
         <a href="#projects" class="px-7 py-3 rounded-full bg-neon-indigo text-white font-medium hover:shadow-[0_0_30px_rgba(99,102,241,.6)] transition">View projects</a>
         <button data-open-chat class="px-7 py-3 rounded-full border border-slate-700 text-slate-200 hover:border-neon-cyan hover:text-neon-cyan transition">Ask my notes ✦</button>
+        <button type="button" data-open-beyond aria-haspopup="dialog" class="px-7 py-3 rounded-full border border-neon-cyan/40 text-cyan-200 hover:border-neon-cyan hover:text-neon-cyan transition" data-bot="An orbital field note. Six small scenes.">◎ Orbit story</button>
       </div>
       <p class="hero-item mt-7 sm:mt-8 font-mono text-[10px] sm:text-xs text-slate-500">Open to: Software Deployment · Forward Deployed Engineering · AI/ML roles</p>
       <p id="hero-hint" class="mt-4 font-mono text-xs text-neon-cyan opacity-0">↑ go on, move your cursor over the big text</p>
     </div>
     <div class="hero-item flex justify-center lg:justify-end order-first lg:order-none">
-      <div id="avatar-stage" role="button" tabindex="0" aria-pressed="false" aria-label="Cartoon portrait of Roshan B. Click to show the actual photo." data-bot="Yep, that's me. The curls took the longest." data-hover>
+      <div id="avatar-stage" role="button" tabindex="0" aria-pressed="false" aria-label="Cartoon portrait of Roshan B. Click to show the actual photo." data-bot="That's Roshan. The curls are non-negotiable." data-hover>
         <div class="avatar-aura" aria-hidden="true"></div>
         <div class="avatar-stage-glow" aria-hidden="true"></div>
         <div class="avatar-shell">
@@ -699,9 +756,17 @@
 
     <!-- orbit rings -->
     <g>
-      <circle class="av-orbit" cx="230" cy="262" r="188" fill="none" stroke="#6366f1" stroke-opacity=".32" stroke-width="1.2" stroke-dasharray="3 11"/>
-      <circle class="av-orbit-rev" cx="230" cy="262" r="207" fill="none" stroke="#22d3ee" stroke-opacity=".2" stroke-width="1" stroke-dasharray="48 120"/>
-      <circle cx="230" cy="262" r="188" fill="none" stroke="#94a3b8" stroke-opacity=".06" stroke-width="1"/>
+      <circle class="av-orbit" cx="230" cy="262" r="188" fill="none" stroke="#6366f1" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="3 11"/>
+      <circle class="av-orbit-rev" cx="230" cy="262" r="207" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width="1" stroke-dasharray="48 120"/>
+      <circle cx="230" cy="262" r="188" fill="none" stroke="#94a3b8" stroke-opacity=".08" stroke-width="1"/>
+      <g class="av-orbit-dot">
+        <circle cx="230" cy="74" r="5.5" fill="#22d3ee" opacity=".14"/>
+        <circle cx="230" cy="74" r="2.3" fill="#67e8f9"/>
+      </g>
+      <g class="av-orbit-dot rev">
+        <circle cx="230" cy="55" r="4.5" fill="#818cf8" opacity=".16"/>
+        <circle cx="230" cy="55" r="1.8" fill="#a5b4fc"/>
+      </g>
     </g>
 
     <!-- circuit lines -->
@@ -983,7 +1048,7 @@
         <div class="glass rounded-2xl p-4"><div class="text-3xl font-bold glow-text" id="stat-certs">0</div><div class="text-xs text-slate-400 mt-1">certificates &amp; badges</div></div>
         <div class="glass rounded-2xl p-4"><div class="text-3xl font-bold glow-text">2027</div><div class="text-xs text-slate-400 mt-1">B.Tech graduation</div></div>
       </div>
-      <div class="flex flex-wrap gap-2 pt-2" data-bot="Cricket AND football? He's got range.">
+      <div class="flex flex-wrap gap-2 pt-2" data-bot="Cricket, football, and a suspicious amount of curiosity.">
         <span class="chip">Computational biology</span><span class="chip">Space &amp; satellite data AI</span><span class="chip">Automation</span>
         <span class="chip">Psychology &amp; EQ</span><span class="chip">Video editing</span><span class="chip">District-level cricket</span><span class="chip">Football</span>
       </div>
@@ -999,20 +1064,20 @@
       <h2 class="rx text-4xl md:text-5xl font-bold">What I'm doing this season.</h2>
     </div>
     <div class="grid md:grid-cols-3 gap-5">
-      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="Four hours a day. That's discipline.">
+      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="Placement season. Four focused hours a day.">
         <div class="spotlight"></div>
         <p class="font-mono text-xs text-neon-emerald mb-3">PREPARING</p>
         <h3 class="text-xl font-bold mb-3">Placements, ~4 focused hours a day</h3>
         <div class="flex flex-wrap gap-2"><span class="chip">DSA</span><span class="chip">Aptitude</span><span class="chip">SQL</span><span class="chip">Core CS</span><span class="chip">AIML interviews</span><span class="chip">GATE DA</span></div>
         <p class="text-slate-400 text-sm mt-4">Placements come first; GATE DA rides along on the overlapping subjects instead of becoming a second full-time schedule.</p>
       </div>
-      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="FDE: engineer meets real users. Makes sense for him.">
+      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="Forward-deployed work. Engineer meets real users.">
         <div class="spotlight"></div>
         <p class="font-mono text-xs text-neon-cyan mb-3">TARGETING</p>
         <h3 class="text-xl font-bold mb-3">Software Deployment &amp; Forward Deployed Engineering</h3>
         <p class="text-slate-400 text-sm">I'm pulled toward engineering that meets real users: integrating systems, living with ambiguity, and making a solution actually work in a messy real setting.</p>
       </div>
-      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="Next chapter: job first, study maybe later.">
+      <div class="reveal bento relative glass rounded-3xl p-7 hoverable overflow-hidden" data-bot="Job first. The master's can wait.">
         <div class="spotlight"></div>
         <p class="font-mono text-xs text-neon-indigo mb-3">NEXT CHAPTER</p>
         <h3 class="text-xl font-bold mb-3">Work first, study later, maybe</h3>
@@ -1030,7 +1095,7 @@
       <h2 class="rx text-4xl md:text-5xl font-bold">The toolkit.</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-6 gap-4 auto-rows-[minmax(170px,auto)]">
-      <div class="bento reveal relative glass rounded-3xl p-7 md:col-span-4 hoverable overflow-hidden" data-bot="GraphSAGE, LSTMs, ViTs… the model zoo is real.">
+      <div class="bento reveal relative glass rounded-3xl p-7 md:col-span-4 hoverable overflow-hidden" data-bot="GraphSAGE, LSTMs, ViTs. Quite the model zoo.">
         <div class="spotlight"></div>
         <p class="font-mono text-xs text-neon-indigo mb-3">AI &amp; MACHINE LEARNING</p>
         <div class="flex flex-wrap gap-2"><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">Supervised Learning</span><span class="chip">Sentiment Analysis</span></div>
@@ -1074,7 +1139,7 @@
       <p class="mt-4 max-w-2xl text-slate-400 text-sm">Every card includes a browser-native demo. No install, backend, or API key required.</p>
     </div>
     <div class="grid md:grid-cols-2 gap-6" style="perspective:1200px">
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Ten models, one confidence score. The flagship!">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="The flagship. Ten models, one confidence score.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">AI-Powered Library Management System</h3>
@@ -1093,7 +1158,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Eight scoring dimensions, eleven templates, and a fact-check gate that refuses to export invented claims.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="It fact-checks itself. No invented claims.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">ResumeForge: Truthful ATS Resume Studio</h3>
@@ -1112,7 +1177,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Eligibility rules are deterministic. No hallucinated schemes.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Rules, not guesses. Eligibility stays deterministic.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">PolicyPulse: Scholarship Assistant</h3>
@@ -1127,7 +1192,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Synthetic data, with differential privacy. Fancy.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Synthetic data with differential privacy. Quietly serious.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">Unified Synthetic Data Platform</h3>
@@ -1142,7 +1207,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Wheat, paddy, maize, soybean. Leaves, but make it ViT.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Leaves, but make it a ViT.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">Plant Disease Detection &amp; Leaf Classification</h3>
@@ -1157,7 +1222,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="A whole timetable solver with no backend. Respect.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="A whole solver in the browser. No backend.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">College Timetable &amp; Absence Manager</h3>
@@ -1172,7 +1237,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Little buses crawling along a map. I love that one.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Tiny buses on a live map. This one's fun.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">Smart Bus Tracker &amp; QR Attendance</h3>
@@ -1187,7 +1252,7 @@
           </div>
         </div>
       </article>
-      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="A Snake game that reads your mood. Wild.">
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="A Snake game that reads your mood. Still wild.">
         <div class="spotlight"></div><div class="tilt-inner">
           <div class="flex items-start justify-between gap-3 mb-3">
             <h3 class="text-xl font-bold leading-snug">Emotion-Driven Activity Launcher</h3>
@@ -1277,7 +1342,7 @@
 <!-- NEON DRIFT -->
 <section id="game" class="relative py-28 px-6">
   <div class="max-w-6xl mx-auto">
-    <div class="game-teaser-card reveal" data-bot="A playable side quest. Three.js, a neon tunnel, no install. Go beat your best.">
+    <div class="game-teaser-card reveal" data-bot="A small side quest. Three.js, neon, no install.">
       <div class="game-teaser-grid grid lg:grid-cols-[1.04fr_.96fr] gap-9 lg:gap-12 items-center">
         <div>
           <p class="game-kicker"><i></i>// 07.5 · SIDE QUEST</p>
@@ -1286,7 +1351,7 @@
           <div class="mt-6 flex flex-wrap gap-2">
             <span class="chip">Three.js</span><span class="chip">WebGL</span><span class="chip">Web Audio</span><span class="chip">Procedural</span>
           </div>
-          <a href="game/index.html" class="game-cta" data-bot="Full 3D, 60fps target, all generated in code. Go on, launch a run.">PLAY NEON DRIFT <span aria-hidden="true">↗</span></a>
+          <a href="game/index.html" class="game-cta" data-bot="Go on. Beat your best.">PLAY NEON DRIFT <span aria-hidden="true">↗</span></a>
           <div class="game-meta">
             <span>BEST <b data-nd-best>0</b></span>
             <span class="sep">·</span>
@@ -1295,7 +1360,7 @@
             <span>SPACE = SHIELD</span>
           </div>
         </div>
-        <a href="game/index.html" class="game-stage" aria-label="Play Neon Drift, a 3D endless flyer" data-bot="Live preview. The real thing runs at full speed.">
+        <a href="game/index.html" class="game-stage" aria-label="Play Neon Drift, a 3D endless flyer" data-bot="That preview is live. The real thing is faster.">
           <canvas id="nd-preview" aria-hidden="true"></canvas>
           <div class="game-stage-hud">
             <span class="game-live"><i></i>LIVE PREVIEW</span>
@@ -1319,7 +1384,7 @@
     <h2 class="rx text-5xl md:text-7xl font-bold leading-tight">Let's build something <span class="glow-text">intelligent</span>.</h2>
     <p class="lit mt-6 text-lg">Open to placements, internships, collaborations and ideas at the edge of AI, biology and space.</p>
     <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a href="mailto:balakumarpushparaj2016@gmail.com" data-bot="Go on, say hi. He replies." class="px-7 py-3 rounded-full bg-neon-indigo text-white font-medium hover:shadow-[0_0_30px_rgba(99,102,241,.6)] transition">Email me</a>
+      <a href="mailto:balakumarpushparaj2016@gmail.com" data-bot="No pressure. A hello is enough." class="px-7 py-3 rounded-full bg-neon-indigo text-white font-medium hover:shadow-[0_0_30px_rgba(99,102,241,.6)] transition">Email me</a>
       <a href="https://linkedin.com/in/roshan-b-432812219" target="_blank" rel="noopener" class="px-7 py-3 rounded-full border border-slate-700 hover:border-neon-cyan hover:text-neon-cyan transition">LinkedIn</a>
       <a href="tel:+918072552456" class="px-7 py-3 rounded-full border border-slate-700 hover:border-neon-emerald hover:text-neon-emerald transition">+91 80725 52456</a>
       <button data-open-chat class="px-7 py-3 rounded-full border border-neon-indigo/60 text-indigo-200 hover:bg-neon-indigo/20 transition">Ask my notes ✦</button>
@@ -1333,6 +1398,8 @@
         <button id="amb-btn" type="button" class="footer-audio-btn" aria-pressed="false" title="Toggle ambient sound">≈ Ambient off</button>
         <span class="opacity-30" aria-hidden="true">·</span>
         <button id="atlas-btn" type="button" class="footer-audio-btn atlas-trigger" data-open-atlas aria-haspopup="dialog" aria-expanded="false" aria-label="Open the hidden world atlas" title="Open world atlas (G)"><span aria-hidden="true">◎</span> Atlas</button>
+        <span class="opacity-30" aria-hidden="true">·</span>
+        <button id="orbit-btn" type="button" class="footer-audio-btn" data-open-beyond aria-haspopup="dialog" aria-label="Open Beyond the Code, an orbital field note" title="Open the orbital story"><span aria-hidden="true">◎</span> Orbit</button>
       </div>
     </div>
   </div>
@@ -1342,7 +1409,7 @@
 <!-- ROBOT -->
 <div id="bot">
   <div id="bot-bubble" role="status" aria-live="polite"></div>
-  <svg id="bot-svg" viewBox="0 0 100 130" role="button" tabindex="0" aria-label="Bit the flying robot. Click to open the chat" data-hover data-bot="Repulsors warm. Click me for the notes.">
+  <svg id="bot-svg" viewBox="0 0 100 130" role="button" tabindex="0" aria-label="Bit the flying robot. Click to open the chat" data-hover data-bot="Repulsors ready. Click for Roshan's notes.">
     <defs>
       <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0b1222"/></linearGradient>
       <linearGradient id="jet" x1="0" y1="0" x2="0" y2="1">
@@ -1372,9 +1439,25 @@
         <g id="eyes"><g id="eyeShape"><ellipse cx="41" cy="37" rx="4.5" ry="6" fill="#22d3ee"/><ellipse cx="59" cy="37" rx="4.5" ry="6" fill="#22d3ee"/></g></g>
         <g id="eyesHappy" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M36 40 Q41 31 46 40"/><path d="M54 40 Q59 31 64 40"/></g>
         <g id="eyesSleep" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M36 38 H46"/><path d="M54 38 H64"/></g>
-        <path d="M44 45.5 Q50 48.5 56 45.5" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+        <g id="brows" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round">
+          <path id="browL" d="M35 27 Q40.5 24.5 46 27"/>
+          <path id="browR" d="M54 27 Q59.5 24.5 65 27"/>
+        </g>
+        <g id="blush" fill="#fb7185">
+          <ellipse cx="32" cy="44.5" rx="4.5" ry="2"/>
+          <ellipse cx="68" cy="44.5" rx="4.5" ry="2"/>
+        </g>
+        <path id="mouth" d="M44 45.5 Q50 48.5 56 45.5" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+        <ellipse id="mouthO" cx="50" cy="46" rx="2.7" ry="2.2" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+        <path id="mouthFlat" d="M45 46.5 H55" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+        <path id="mouthSmirk" d="M44 46 Q50 50 57 43.5" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
         <g id="zzz"><text x="72" y="20">z</text><text x="80" y="12">z</text></g>
       </g>
+    </g>
+    <g id="bot-emote" transform="translate(50 -1)" filter="url(#glow)" aria-hidden="true">
+      <g class="emote" id="emote-heart"><path d="M0 9.5 C-8 3 -10.5 -4 -4.5 -7.5 C-1.5 -9.2 0 -6.5 0 -4.5 C0 -6.5 1.5 -9.2 4.5 -7.5 C10.5 -4 8 3 0 9.5Z"/></g>
+      <g class="emote" id="emote-spark"><path d="M0 -10 L2.3 -2.3 L10 0 L2.3 2.3 L0 10 L-2.3 2.3 L-10 0 L-2.3 -2.3Z"/></g>
+      <g class="emote" id="emote-question"><text x="0" y="4" text-anchor="middle">?</text></g>
     </g>
   </svg>
 </div>
@@ -1898,68 +1981,235 @@ const STEPS = [
 const Bot = (() => {
   const wrap = $('#bot'), svg = $('#bot-svg'), bubble = $('#bot-bubble');
   const main = $('#bot-main'), shadow = $('#bot-shadow');
-  const legL = $('#legL'), legR = $('#legR'), armL = $('#armL'), armR = $('#armR'), eyes = $('#eyes'), head = $('#head');
+  const legL = $('#legL'), legR = $('#legR'), armL = $('#armL'), armR = $('#armR'), eyes = $('#eyes'), head = $('#head'), emoteQ = $('#emote-question text');
+  const MOODS = ['m-happy', 'm-sleep', 'm-wow', 'm-think', 'm-curious', 'm-soft', 'm-proud', 'm-concern'];
+  // A tiny local memory. No server, no profile — just a warmer hello next time.
+  const VISIT = (() => {
+    let visits = 1, returning = false;
+    try {
+      const now = Date.now(), last = Number(localStorage.getItem('roshan-bit-last-visit') || 0);
+      visits = Number(localStorage.getItem('roshan-bit-visits') || 0) + 1;
+      returning = last > 0 && now - last > 6 * 60 * 60 * 1000;
+      localStorage.setItem('roshan-bit-visits', String(visits));
+      localStorage.setItem('roshan-bit-last-visit', String(now));
+    } catch (_) {}
+    return { visits, returning, hour: new Date().getHours() };
+  })();
   const S = { x: 16, y: 0, vx: 0, vy: 0, targetX: 16, targetY: 0, face: 1, wave: 0,
     lookX: null, lookY: 0, lookUntil: 0, sleeping: false, route: 0, inTransit: true, boostUntil: 0,
-    nextDecision: performance.now() + 1300, nextThought: performance.now() + 16000 };
-  let lastSay = 0, hideT, moodT, mood = 'idle';
-  const size = () => innerWidth < 640 ? 64 : 86;
-  const flightY = () => -Math.min(112, innerHeight * .16, Math.max(0, innerHeight - size() - 52));
+    nextDecision: performance.now() + 1300, nextThought: performance.now() + 16000, nextScan: performance.now() + 9000, metCursor: false, nod: 0,
+    dance: 0, step: 0, spin: 0, lean: 0,
+    pose: { l: 0, r: 0, head: 0 }, targetPose: { l: 0, r: 0, head: 0 } };
+  let lastSay = -1e9, hideT, moodT, poseT, emoteT, mood = 'idle', booted = false;
+  let playKind = '', playUntil = 0, nextPlay = performance.now() + 5200, playStart = 0, playIndex = 0, loopMotion = null;
+  // Cycle the idle repertoire so dancing, walking and aerobatics all get a turn.
+  const PLAY_CYCLE = ['dance', 'walk', 'loop', 'spin', 'wave', 'nod', 'dance', 'salute', 'point', 'walk'];
+  const said = new Set();
+  const M = { x: innerWidth / 2, y: innerHeight / 2, last: -1e9, vx: 0, vy: 0, t: performance.now() };
+  const size = () => innerWidth <= 360 ? 40 : innerWidth < 1024 ? 48 : 86;
+  const flightY = () => -Math.min(620, innerHeight * .78, Math.max(0, innerHeight - size() - 52));
+  const topFloor = (compact = innerWidth < 1024) => compact ? 150 : 104;
+  const topCeiling = (sz = size(), compact = innerWidth < 1024) => Math.max(topFloor(compact) + 26, innerHeight - sz * 1.3 - (compact ? 24 : 34));
+  const yForTop = (top, sz = size()) => top - (innerHeight - 6 - sz * 1.3);
+  const settled = () => Math.abs(State.vel) < 90;
+  let nextOcclusionCheck = 0;
+  addEventListener('mousemove', e => {
+    const now = performance.now();
+    const dt = Math.max(16, now - M.t);
+    M.vx = (e.clientX - M.x) / dt;
+    M.vy = (e.clientY - M.y) / dt;
+    M.x = e.clientX; M.y = e.clientY; M.last = now; M.t = now;
+  }, { passive: true });
+  const isBusy = () => State.chatOpen || document.hidden ||
+    !!document.querySelector('world-atlas[open]') ||
+    !!document.querySelector('beyond-the-code')?.shadowRoot?.querySelector('.btc-overlay.is-open') ||
+    /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') ||
+    !!document.activeElement?.isContentEditable;
   function routePoints() {
-    const sz = size(), min = 14, max = Math.max(min, innerWidth - sz - 14), span = max - min;
-    const high = flightY(), mid = high * .55;
-    return [
-      { x: min + span * .08, y: 0 },
-      { x: min + span * .30, y: mid },
-      { x: min + span * .56, y: high },
-      { x: min + span * .82, y: mid },
-      { x: min + span * .46, y: high * .3 }
-    ];
+    const compact = innerWidth < 1024;
+    const sz = size();
+    const minX = 14, maxX = Math.max(minX, innerWidth - sz + (compact ? 5 : -14)), span = maxX - minX;
+    const topLow = topFloor(compact), topHigh = topCeiling(sz, compact);
+    const railX = State.section === 'home'
+      ? (compact ? maxX : minX + span * .54)
+      : (compact ? maxX : maxX - span * .03);
+    const driftX = compact ? 0 : (State.section === 'home' ? Math.min(18, span * .028) : Math.min(18, span * .02));
+    let tops;
+    if (State.section === 'home') {
+      const anchor = compact
+        ? Math.max(topLow + 4, Math.min(topHigh - 26, innerHeight * .30))
+        : Math.max(topLow + 20, Math.min(topHigh - 30, innerHeight * .61));
+      tops = [anchor, anchor + 54, anchor + 112, anchor + 54];
+    } else {
+      const lane = topHigh - topLow;
+      tops = [topLow, topLow + lane * .34, topLow + lane * .68, topHigh, topLow + lane * .45];
+    }
+    // Use the whole safe right-hand lane, not a tiny wobble around the top.
+    return tops.map((top, i) => ({
+      x: railX + (i % 2 === 0 ? -driftX * .35 : driftX),
+      y: yForTop(Math.min(topHigh, top), sz)
+    }));
   }
   const THOUGHTS = [
-    "I wonder what's in the lab.",
-    "This page has good bones.",
-    "Taking a lap. Routine matters.",
-    "Hmm. That heading is doing something.",
-    "Flight check: repulsors smooth.",
-    "You can ask the notes anything, you know.",
-    "I'm keeping an eye on that cursor.",
-    "Seven projects, one flagship. I counted.",
-    "Grounded notes, no guesswork.",
-    "I like it here."
+    "Take your time. I'll keep to the sidelines.",
+    "Not sure where to start? Try PolicyPulse.",
+    "The project previews are just below.",
+    "Fancy a closer look? The notes are one click away.",
+    "I promise not to hover. I do have thrusters, though.",
+    "This bit's worth a proper look."
   ];
+  const SECTION_LINES = {
+    home: ["Welcome in. I'll keep out of the way.", "Roshan's work is the main event. I'm the small one on the left."],
+    about: ["Builder first, curious by default. That's Roshan.", "The chat knows the longer version, if you're curious."],
+    now: ["Placement season. Four focused hours a day. Proper commitment.", "He's building projects and applying for roles at the moment."],
+    skills: ["Python first. PyTorch next.", "Pick a skill to see what he's used in practice."],
+    projects: ["Start with PolicyPulse for the flagship.", "Ten models, one confidence score. PolicyPulse is a good place to begin."],
+    game: ["Fancy a breather? Neon Drift is just below.", "The preview is playable. I won't tell if you have a go."],
+    think: ["Intuition first, then the maths. That's his learning loop.", "Choose a step to see how he works through a problem."],
+    experience: ["At VDART, mentoring interns changed how he explains things.", "Real work with real people. That's the bit he values."],
+    certs: ["There are 61 credentials. The psychology one is a little unexpected.", "Use the filters to find more than machine learning."],
+    contact: ["Made it to the end. Fancy a chat? Say hello.", "If something caught your eye, Roshan would love to hear."]
+  };
+  const SECTION_REACTIONS = {
+    home: { m: 'soft', gesture: 'wave' },
+    about: { m: 'curious', gesture: 'nod' },
+    now: { m: 'curious', gesture: 'shrug' },
+    skills: { m: 'think', gesture: 'think' },
+    projects: { m: 'proud', gesture: 'point' },
+    game: { m: 'happy', gesture: 'celebrate' },
+    think: { m: 'think', gesture: 'think' },
+    experience: { m: 'soft', gesture: 'nod' },
+    certs: { m: 'proud', gesture: 'salute' },
+    contact: { m: 'soft', gesture: 'wave', emote: 'heart' }
+  };
   function setMood(m, ms) {
-    svg.classList.remove('m-happy', 'm-sleep', 'm-wow', 'm-think'); mood = m; if (m !== 'idle') svg.classList.add('m-' + m);
-    clearTimeout(moodT); if (ms) moodT = setTimeout(() => setMood('idle'), ms);
+    svg.classList.remove(...MOODS); mood = m;
+    if (m !== 'idle') svg.classList.add('m-' + m);
+    clearTimeout(moodT);
+    if (ms) moodT = setTimeout(() => { if (!S.sleeping) setMood('idle'); }, ms);
+  }
+  function setPose(p, ms = 1600) {
+    clearTimeout(poseT);
+    S.targetPose = { l: 0, r: 0, head: 0, ...p };
+    poseT = setTimeout(() => { S.targetPose = { l: 0, r: 0, head: 0 }; }, ms);
+  }
+  function showEmote(kind, ms = 1100) {
+    if (RM || !kind) return;
+    const cls = 'emote-' + kind;
+    svg.classList.remove('emote-heart', 'emote-spark', 'emote-question');
+    void svg.getBoundingClientRect();
+    svg.classList.add(cls);
+    clearTimeout(emoteT);
+    emoteT = setTimeout(() => svg.classList.remove(cls), ms);
+  }
+  function doWave() {
+    if (RM) return;
+    gsap.fromTo(S, { wave: 0 }, { wave: -108, duration: .28, yoyo: true, repeat: 3, ease: 'sine.inOut', onComplete: () => { S.wave = 0; } });
+  }
+  function doGesture(kind) {
+    if (!kind) return;
+    switch (kind) {
+      case 'wave': doWave(); break;
+      case 'nod':
+        if (RM) return;
+        gsap.fromTo(S, { nod: 0 }, { nod: 9, duration: .16, yoyo: true, repeat: 1, ease: 'sine.inOut', onComplete: () => { S.nod = 0; } });
+        break;
+      case 'tilt': setPose({ head: 7 }, 1900); break;
+      case 'think': setPose({ head: 8, r: 58, l: -10 }, 2000); break;
+      case 'point': setPose({ r: -52, head: -5 }, 1600); break;
+      case 'shrug': setPose({ l: -36, r: 36, head: 5 }, 1500); break;
+      case 'celebrate': setPose({ l: -48, r: 48, head: -4 }, 1200); showEmote('spark', 1000); jump(); break;
+      case 'listen': setPose({ head: 5, r: 10, l: -5 }, 1800); break;
+      case 'salute': setPose({ r: -88, head: -3 }, 1300); break;
+    }
+  }
+  function startPlay(kind) {
+    if (RM || S.sleeping || State.chatOpen || isBusy()) return false;
+    const now = performance.now();
+    const times = { dance: 2300, walk: 2300, loop: 2000, spin: 1250, wave: 900, nod: 950, salute: 1250, point: 1500 };
+    playKind = kind;
+    playStart = now;
+    playUntil = now + (times[kind] || 1200);
+    lookAt(State.mx, State.my, 1000);
+    if (kind === 'loop') {
+      const compact = innerWidth < 1024;
+      loopMotion = { x: S.x, y: S.y, t0: now, dur: 1900, dir: Math.random() < .5 ? -1 : 1,
+        rx: compact ? 4 : 10, ry: compact ? 34 : 52 };
+      showEmote('spark', 700);
+    } else if (kind === 'spin') {
+      const dir = S.face < 0 ? -1 : 1;
+      gsap.killTweensOf(S, 'spin');
+      gsap.fromTo(S, { spin: 0 }, { spin: 360 * dir, duration: 1, ease: 'power2.inOut', onComplete: () => { S.spin = 0; } });
+      showEmote('spark', 900);
+    } else if (kind === 'dance') {
+      if (Math.random() < .5) showEmote(Math.random() < .5 ? 'spark' : 'heart', 900);
+    } else if (kind === 'wave') doWave();
+    else if (kind === 'nod') doGesture('nod');
+    else if (kind === 'salute') doGesture('salute');
+    else if (kind === 'point') doGesture('point');
+    nextPlay = now + 6500 + Math.random() * 4500;
+    return true;
   }
   function say(text, o = {}) {
-    const { ms = 3800, force = false, m = 'happy' } = o, now = performance.now();
-    if (!force && now - lastSay < 2600) return false;
-    if (S.sleeping && !force) return false;
-    if (State.chatOpen && !force) return false;
-    lastSay = now; bubble.textContent = text; bubble.classList.add('show');
-    clearTimeout(hideT); hideT = setTimeout(() => bubble.classList.remove('show'), ms);
-    if (m) setMood(m, ms * .6); SFX.voice(text.length); return true;
+    if (!text) return false;
+    const { ms, force = false, direct = false, m = 'happy', gesture, emote, cooldown } = o;
+    const now = performance.now();
+    if (!force) {
+      if (innerWidth < 1024 && !direct) return false;
+      if (isBusy() || S.sleeping) return false;
+      if (now - lastSay < (cooldown ?? 6500)) return false;
+      if (!direct && said.has(text)) return false;
+    }
+    said.add(text); lastSay = now;
+    bubble.textContent = text; bubble.classList.add('show');
+    clearTimeout(hideT);
+    const dur = ms || clamp(2800 + text.length * 32, 3000, 5400);
+    hideT = setTimeout(() => bubble.classList.remove('show'), dur);
+    if (m) setMood(m, dur * .6);
+    if (gesture) doGesture(gesture);
+    if (emote) showEmote(emote, Math.max(900, dur * .55));
+    SFX.voice(text.length);
+    return true;
   }
   function jump() {
     if (RM) return;
-    S.vy -= 170;
-    S.vx += S.face * 70;
-    S.boostUntil = performance.now() + 520;
+    S.vy -= 105;
+    S.vx += S.face * 40;
+    S.boostUntil = performance.now() + 650;
   }
-  function doWave() { gsap.fromTo(S, { wave: 0 }, { wave: -150, duration: .22, yoyo: true, repeat: 5, ease: 'sine.inOut', onComplete: () => { S.wave = 0; } }); }
+  function homeLine() {
+    if (VISIT.returning) return { text: VISIT.visits > 3 ? "You came back. I saved your seat." : "Back again. I kept your seat.", m: 'soft', gesture: 'wave', emote: 'heart' };
+    if (VISIT.visits > 1) return { text: "Back again. I've kept your place.", m: 'soft', gesture: 'nod' };
+    if (VISIT.hour >= 23 || VISIT.hour < 5) return { text: "Late one. I'll keep the lights low.", m: 'soft', gesture: 'tilt' };
+    if (VISIT.hour < 12) return { text: "Morning. I'll keep you company while you read.", m: 'soft', gesture: 'wave' };
+    if (VISIT.hour >= 18) return { text: "Evening. I'll keep out of your way.", m: 'soft', gesture: 'wave' };
+    return { text: "Hi, I'm Bit. I'll be your guide around here.", m: 'soft', gesture: 'wave' };
+  }
   function wake() {
     if (!S.sleeping) return;
-    S.sleeping = false; setMood('wow', 900); SFX.wake(); say("Oh, hi again!", { force: true, m: 'wow' });
+    S.sleeping = false; S.targetPose = { l: 0, r: 0, head: 0 };
+    playKind = ''; loopMotion = null;
+    setMood('wow', 900); SFX.wake();
+    if (!State.chatOpen) say("Back on duty. What have I missed?", { force: true, ms: 3000, m: 'wow', gesture: 'nod', emote: 'spark' });
     jump(); S.inTransit = true; S.nextDecision = performance.now() + 700; S.nextThought = performance.now() + 14000;
   }
   function lookAt(x, y, ms) { S.lookX = x; S.lookY = y; S.lookUntil = performance.now() + ms; }
   // blink
   (function blink() { svg.classList.add('blink'); setTimeout(() => svg.classList.remove('blink'), 120); setTimeout(blink, 2200 + Math.random() * 3200); })();
+  // boot: fade in, then a contextual hello once the page has settled
+  setTimeout(() => svg.classList.add('bot-ready'), 180);
+  setTimeout(() => {
+    if (booted) return;
+    booted = true;
+    if (performance.now() - lastSay < 5000) return;
+    const g = homeLine();
+    say(g.text, { force: true, ms: 4800, m: g.m, gesture: g.gesture, emote: g.emote });
+  }, 2100);
   // main loop — a calm patrol with intent, not a darting insect
   ticks.push((dt, time) => {
     const W = innerWidth, sz = size(), now = performance.now();
-    const minX = 14, maxX = Math.max(minX, W - sz - 14);
+    const busyNow = isBusy();
+    const minX = 14, maxX = Math.max(minX, W - sz + (W < 1024 ? 5 : -14));
     if (!S.sleeping) {
       const points = routePoints();
       // The chat panel is the only thing that gets right of way.
@@ -1979,8 +2229,11 @@ const Bot = (() => {
           S.targetX = point.x; S.targetY = point.y;
           if (Math.hypot(S.targetX - S.x, S.targetY - S.y) < 14) {
             S.inTransit = false;
-            S.nextDecision = now + 1700 + Math.random() * 1700;
-            if (Math.random() < .22) say(THOUGHTS[Math.floor(Math.random() * THOUGHTS.length)], { ms: 2600, m: 'think' });
+            S.nextDecision = now + 1200 + Math.random() * 1600;
+            if (Math.random() < .2) {
+              const thought = THOUGHTS.find(t => !said.has(t));
+              if (thought && settled()) say(thought, { ms: 3000, m: 'think', cooldown: 12000 });
+            }
           }
         }
       }
@@ -1988,11 +2241,63 @@ const Bot = (() => {
       S.targetX = S.x; S.targetY = 0;
       S.vx *= Math.exp(-dt / 180); S.vy *= Math.exp(-dt / 180);
     }
+
+    // A small idle repertoire keeps Bit alive instead of parking in a corner.
+    if (!RM) {
+      if (busyNow || S.sleeping) {
+        if (playKind === 'spin') { gsap.killTweensOf(S, 'spin'); S.spin = 0; }
+        playKind = '';
+        loopMotion = null;
+      } else if (playKind) {
+        if (now >= playUntil) {
+          playKind = '';
+          loopMotion = null;
+          nextPlay = now + 2400 + Math.random() * 3400;
+        }
+      } else if (now >= nextPlay) {
+        const kind = PLAY_CYCLE[playIndex++ % PLAY_CYCLE.length];
+        startPlay(kind);
+      }
+    }
+
+    // Aerobatic loop / a short walking pace while the leg cycle plays.
+    if (!RM && playKind === 'loop' && loopMotion) {
+      const progress = clamp((now - loopMotion.t0) / loopMotion.dur, 0, 1);
+      const angle = -Math.PI / 2 + progress * Math.PI * 2 * loopMotion.dir;
+      S.targetX = clamp(loopMotion.x + Math.cos(angle) * loopMotion.rx, minX, maxX);
+      S.targetY = clamp(loopMotion.y + Math.sin(angle) * loopMotion.ry, flightY(), 0);
+    } else if (!RM && playKind === 'walk') {
+      const stride = Math.sin((now - playStart) * .006) * (W < 1024 ? 4 : 10);
+      S.targetX = clamp(S.targetX + stride, minX, maxX);
+    }
+
+    // Cursor guidance: follow the reader's vertical position enough to feel alive,
+    // but never chase the pointer or leave the safe rail.
+    if (!RM && playKind !== 'loop' && FINE && !busyNow && !S.sleeping && now - M.last < 1600) {
+      const compact = W < 1024;
+      const cursorTop = clamp(M.y - sz * .55, topFloor(compact), topCeiling(sz, compact));
+      S.targetY += (yForTop(cursorTop, sz) - S.targetY) * .34;
+    }
+
     S.targetX = clamp(S.targetX, minX, maxX);
     S.targetY = clamp(S.targetY, flightY(), 0);
+    if (W < 1024 && !RM) {
+      // Keep the compact Bit below the fixed nav instead of clipping into it.
+      S.targetY = Math.min(0, Math.max(S.targetY, 150 - innerHeight + 6 + sz * 1.3));
+    }
 
     if (RM) {
-      S.x = clamp(16, minX, maxX); S.y = 0; S.vx = 0; S.vy = 0; S.face = 1;
+      // Reduced motion: rest where the normal patrol would pause, not in a corner.
+      const rest = routePoints()[0];
+      if (State.chatOpen && W >= 640) {
+        S.x = clamp(W - 380 - 16 - sz - 6, minX, maxX);
+        S.y = flightY() * .45;
+      } else {
+        S.x = clamp(rest.x, minX, maxX);
+        S.y = clamp(rest.y, flightY(), 0);
+      }
+      if (W < 1024) S.y = Math.min(0, Math.max(S.y, 150 - innerHeight + 6 + sz * 1.3));
+      S.vx = 0; S.vy = 0; S.face = 1;
     } else {
       const dts = Math.min(dt, 42) / 1000;
       const k = S.sleeping ? 18 : 9.5;
@@ -2008,26 +2313,92 @@ const Bot = (() => {
     const dir = speed > 28 ? Math.sign(S.vx || S.face) : S.face;
     S.face += (dir - S.face) * (1 - Math.exp(-dt / (speed > 28 ? 150 : 520)));
     const bank = RM ? 0 : clamp(S.vx * S.face * .034, -13, 13);
-    const thrust = RM ? .4 : clamp(.28 + speed / 520 + (now < S.boostUntil ? .18 : 0), .28, 1);
-    const bob = RM ? 0 : Math.sin(time * 2.1) * (S.sleeping ? 1.1 : 2.6) * (1 - clamp(speed / 420, 0, .72));
+    const idleThrust = RM ? 0 : Math.sin(time * 2.6) * .035;
+    const cursorPulse = (!RM && FINE && now - M.last < 220) ? clamp(Math.hypot(M.vx, M.vy), 0, 2) : 0;
+    const thrust = RM ? .4 : clamp(.28 + speed / 520 + (now < S.boostUntil ? .18 : 0) + idleThrust + cursorPulse * .06, .28, 1);
+    const bob = RM ? 0 : Math.sin(time * 1.8) * (S.sleeping ? 1.1 : 4) * (1 - clamp(speed / 420, 0, .72));
+    const wantDance = playKind === 'dance' ? 1 : 0, wantStep = playKind === 'walk' ? 1 : 0;
+    S.dance += (wantDance - S.dance) * (1 - Math.exp(-dt / 150));
+    S.step += (wantStep - S.step) * (1 - Math.exp(-dt / 120));
+    const danceBeat = RM ? 0 : Math.sin(time * 9.4) * S.dance;
+    const stepBeat = RM ? 0 : Math.sin(time * 13.5) * S.step;
+    const leanTarget = (!RM && FINE && now - M.last < 900) ? clamp(M.vx * 2.4, -5, 5) : 0;
+    S.lean += (leanTarget - S.lean) * (1 - Math.exp(-dt / 180));
+    const danceLift = danceBeat * 4.5;
 
-    wrap.style.transform = `translate3d(${S.x.toFixed(1)}px,${(S.y + bob).toFixed(1)}px,0)`;
-    svg.style.transform = `scaleX(${S.face.toFixed(3)})`;
-    main.style.transform = `rotate(${bank.toFixed(2)}deg)`;
+    wrap.style.transform = `translate3d(${S.x.toFixed(1)}px,${(S.y + bob + danceLift).toFixed(1)}px,0)`;
+    // Never let a turn collapse Bit to an invisible sliver.
+    const faceScale = Math.abs(S.face) < .5 ? (S.face < 0 ? -.5 : .5) : S.face;
+    svg.style.transform = `scaleX(${faceScale.toFixed(3)})`;
+    if (emoteQ) emoteQ.setAttribute('transform', svg.classList.contains('emote-question') && S.face < 0 ? 'scale(-1 1)' : '');
+    wrap.classList.toggle('home-rail', State.section === 'home');
+    main.style.transform = `rotate(${(bank + S.spin + S.lean + danceBeat * 2.4).toFixed(2)}deg)`;
     svg.style.setProperty('--jet', thrust.toFixed(2));
     svg.style.setProperty('--repulsor', (.55 + thrust * .4).toFixed(2));
     svg.style.setProperty('--trail', RM ? '0' : clamp((speed - 70) / 320, 0, .8).toFixed(2));
     const lift = clamp(-S.y / 150, 0, .8);
     shadow.style.opacity = (.45 * (1 - lift)).toFixed(2);
     shadow.style.transform = `scale(${(1 - lift * .5).toFixed(2)})`;
-    bubble.classList.toggle('right', S.x > W * .5);
+    const chatOpen = State.chatOpen;
+    const botTop = innerHeight - 6 - sz * 130 / 100 + S.y + bob;
+    const navBox = document.querySelector('nav .max-w-6xl');
+    const contentRight = navBox ? navBox.getBoundingClientRect().right : W - 24;
+    const railAvail = Math.round(W - 8 - contentRight - 8);
+    const railBubble = !chatOpen && W >= 1024 && State.section !== 'home' && S.x > W * .6 && railAvail >= 110;
+    bubble.classList.toggle('right', !chatOpen && S.x > W * .5 && (State.section !== 'home' || W < 1024 || S.x > W * .8));
+    bubble.classList.toggle('side', !chatOpen && State.section !== 'home' && (botTop < 160 || (railBubble && botTop < innerHeight - 220)));
+    bubble.classList.toggle('left', !chatOpen && S.x < W * .5);
+    bubble.classList.toggle('chat-left', chatOpen);
+    bubble.classList.toggle('below', !chatOpen && W < 1024 && State.section === 'home' && botTop < innerHeight * .58);
+    if (railBubble) {
+      bubble.style.maxWidth = `${Math.min(210, railAvail - 4)}px`;
+      bubble.style.left = 'auto';
+      bubble.style.right = `${-(W - 8 - (S.x + sz))}px`;
+    } else {
+      bubble.style.maxWidth = '';
+      bubble.style.left = '';
+      bubble.style.right = '';
+    }
+    if (now >= nextOcclusionCheck) {
+      nextOcclusionCheck = now + 320;
+      const botRect = wrap.getBoundingClientRect();
+      const targets = [...document.querySelectorAll('h1,h2,h3,p,a,button,input,textarea,select,[role="button"]')].flatMap(el => {
+        if (el.closest('#bot, #chat')) return [];
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || r.bottom <= 0 || r.top >= innerHeight) return [];
+        const style = getComputedStyle(el);
+        if (style.visibility === 'hidden' || Number(style.opacity) < .1) return [];
+        if (el.matches('a,button,input,textarea,select,[role="button"]')) return [r];
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()];
+      });
+      const margin = innerWidth < 1024 ? 0 : 8;
+      const overlapsContent = box => targets.some(r => {
+        return box.left < r.right + margin && box.right > r.left - margin && box.top < r.bottom + margin && box.bottom > r.top - margin;
+      });
+      // Only the visible body should count, not the transparent SVG margins.
+      const visual = {
+        left: botRect.left + sz * .13, right: botRect.right - sz * .13,
+        top: botRect.top + sz * .02, bottom: botRect.bottom - sz * .08
+      };
+      wrap.classList.toggle('obscured', !State.chatOpen && overlapsContent(visual) && document.activeElement !== svg);
+      // While Bit is the conversation, stay visible; otherwise keep the bubble out of the copy.
+      bubble.classList.toggle('obscured', !State.chatOpen && innerWidth >= 1024 && bubble.classList.contains('show') && overlapsContent(bubble.getBoundingClientRect()));
+    }
+
+    const poseEase = RM ? 1 : 1 - Math.exp(-dt / 140);
+    const tp = S.sleeping ? { l: -5, r: 5, head: 9 } : S.targetPose;
+    S.pose.l += (tp.l - S.pose.l) * poseEase;
+    S.pose.r += (tp.r - S.pose.r) * poseEase;
+    S.pose.head += (tp.head - S.pose.head) * poseEase;
 
     const tuck = clamp(speed / 460, 0, 1);
-    legL.style.transform = `rotate(${(-11 - bank * .2 - tuck * 7).toFixed(1)}deg)`;
-    legR.style.transform = `rotate(${(11 - bank * .2 + tuck * 7).toFixed(1)}deg)`;
-    const idleSway = RM ? 0 : Math.sin(time * 1.3) * 2.2;
-    armL.style.transform = `rotate(${(-26 + bank * .3 + idleSway + S.wave).toFixed(1)}deg)`;
-    armR.style.transform = `rotate(${(26 + bank * .3 - idleSway - S.wave).toFixed(1)}deg)`;
+    legL.style.transform = `rotate(${(-11 - bank * .2 - tuck * 7 + stepBeat * 16 + danceBeat * 2).toFixed(1)}deg)`;
+    legR.style.transform = `rotate(${(11 - bank * .2 + tuck * 7 - stepBeat * 16 - danceBeat * 2).toFixed(1)}deg)`;
+    const idleSway = RM || S.sleeping ? 0 : Math.sin(time * 1.3) * 2.2;
+    armL.style.transform = `rotate(${(-26 + bank * .3 + idleSway + S.wave + S.pose.l - stepBeat * 7 - danceBeat * 24).toFixed(1)}deg)`;
+    armR.style.transform = `rotate(${(26 + bank * .3 - idleSway - S.wave + S.pose.r + stepBeat * 7 + danceBeat * 24).toFixed(1)}deg)`;
 
     const cx = S.x + sz / 2, cy = innerHeight - 6 - sz * .72 + S.y;
     let tX = State.mx, tY = State.my;
@@ -2036,56 +2407,139 @@ const Bot = (() => {
     if (mood === 'think') { ex = -2; ey = -3.2; }
     if (S.sleeping) { ex = 0; ey = 2; }
     eyes.style.transform = `translate(${ex.toFixed(2)}px,${ey.toFixed(2)}px)`;
-    head.style.transform = `rotate(${(S.sleeping ? 9 : clamp((tX - cx) / 400, -1, 1) * 6 * Math.sign(S.face || 1) + bank * .35).toFixed(2)}deg)`;
+    head.style.transform = `rotate(${((S.sleeping ? 9 : clamp((tX - cx) / 400, -1, 1) * 6 * Math.sign(S.face || 1) + bank * .35) + S.pose.head + S.nod + danceBeat * 3).toFixed(2)}deg)`;
 
-    // idle → sleep
-    if (!S.sleeping && now - State.lastInput > 14000 && !State.chatOpen) {
-      S.sleeping = true; setMood('sleep'); SFX.sleep(); bubble.classList.remove('show');
+    // idle glances — Bit keeps an eye on the page without drifting into it
+    if (!S.sleeping && now > S.nextScan) {
+      S.nextScan = now + 9000 + Math.random() * 8000;
+      if (settled() && !isBusy()) {
+        const scanX = clamp(S.x + (Math.random() - .5) * Math.min(innerWidth * .5, 540), 40, innerWidth - 40);
+        lookAt(scanX, innerHeight * (.25 + Math.random() * .45), 950);
+      }
     }
-    // occasional, quiet inner monologue
-    if (!S.sleeping && !State.chatOpen && now > S.nextThought) {
-      S.nextThought = now + 20000 + Math.random() * 18000;
-      if (Math.random() < .65) say(THOUGHTS[Math.floor(Math.random() * THOUGHTS.length)], { ms: 2800, m: 'think' });
+
+    // Bit stays awake on the page. The old idle sleep parked him at the compact
+    // safe rail, which read as "stuck"; the idle repertoire now keeps him moving.
+    // occasional, quiet inner monologue — only when the page is still
+    if (!S.sleeping && now > S.nextThought) {
+      S.nextThought = now + 24000 + Math.random() * 20000;
+      if (settled() && !isBusy() && Math.random() < .7) {
+        const thought = THOUGHTS.find(t => !said.has(t));
+        if (thought) say(thought, { ms: 3000, m: 'think', cooldown: 12000 });
+      }
     }
-    // cursor very close → personal-space hello
-    if (FINE && Math.hypot(State.mx - cx, State.my - cy) < 66 && now - lastSay > 12000 && !S.sleeping && !State.chatOpen) {
-      say("Hey you. Flight's good, isn't it?", { ms: 3200 }); doWave(); jump();
+    // cursor very close → one warm hello, then just attentive eyes
+    if (FINE && !S.metCursor && Math.hypot(State.mx - cx, State.my - cy) < 62 && !S.sleeping) {
+      if (say("Oh, hello there. Need a hand finding anything?", { ms: 2800, m: 'soft', gesture: 'wave', emote: 'heart' })) S.metCursor = true;
     }
   });
-  svg.addEventListener('click', () => { jump(); SFX.voice(20); Chat.toggle(); });
-  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Chat.toggle(); } });
+  svg.addEventListener('click', () => {
+    const opening = !State.chatOpen;
+    say(opening ? "Right, let's have a look." : "I'll be right here.", { force: true, ms: 2400, m: 'happy', gesture: 'wave', emote: opening ? 'spark' : 'heart' });
+    if (opening) jump();
+    SFX.voice(opening ? 18 : 10);
+    Chat.toggle();
+  });
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); svg.click(); } });
   addEventListener('pointerdown', e => { if (!svg.contains(e.target)) lookAt(e.clientX, e.clientY, 700); });
   // sections
-  const LINES = {
-    home: ["Hi! I'm Bit. I'll patrol while you read.", "Welcome. I'll keep an eye on your cursor."],
-    about: ["That's the short version of Roshan. The chat knows more.", "Curious mind, as you can see."],
-    now: ["Placement season. He's grinding ~4 hours a day.", "This is what he's up to right now."],
-    skills: ["Python is the big one. PyTorch right behind.", "Bento box of skills. Hover them!"],
-    projects: ["Ooh, projects. Hover a card. They tilt!", "The good stuff. Seven projects, one flagship."],
-    game: ["Neon Drift! Three.js tunnel, no install. Go set a high score.", "That preview is alive. Click it and fly."],
-    think: ["This is how he actually learns. Click the steps!", "Intuition first, always."],
-    experience: ["VDART! Mentoring AIML interns.", "Real work, real mentees."],
-    certs: ["Sixty-one of these. Yes. Sixty-one.", "Filter by area. Psychology's in there, too."],
-    contact: ["Say hi! Or ask the chat something.", "End of the line. Email's right there."]
-  };
   const seen = new Set();
-  function section(id) { if (!LINES[id] || seen.has(id) || S.sleeping) return; seen.add(id); setTimeout(() => say(LINES[id][Math.floor(Math.random() * LINES[id].length)], { ms: 4200 }), 350); }
-  // hover reactions
-  const hovered = new Map(); let certAt = 0;
+  let sectionCount = 0, lastSection = null;
+  function section(id) {
+    if (id !== lastSection) {
+      lastSection = id;
+      bubble.classList.remove('show');
+      S.inTransit = true;
+      S.route = (S.route + 1) % 5;
+      S.nextDecision = performance.now() + 500;
+      playKind = '';
+      loopMotion = null;
+      nextPlay = performance.now() + 3200 + Math.random() * 2600;
+    }
+    if (!SECTION_LINES[id] || seen.has(id) || S.sleeping) return;
+    const r = id === 'home' ? homeLine() : (SECTION_REACTIONS[id] || {});
+    const enteredAt = performance.now();
+    const announce = () => {
+      if (S.sleeping || State.section !== id || isBusy()) return;
+      if (!settled() || performance.now() - lastSay < 4200 || performance.now() - lastHoverSay < 3200) {
+        if (performance.now() - enteredAt < 7000) setTimeout(announce, 400);
+        return;
+      }
+      const line = id === 'home' ? r.text : SECTION_LINES[id].find(x => !said.has(x));
+      if (!line) { seen.add(id); return; }
+      lookAt(innerWidth / 2, innerHeight * .42, 1100);
+      // On compact screens Bit still reacts, but leaves the copy alone.
+      if (innerWidth < 1024) {
+        setMood(r.m || 'curious', 2200);
+        if (r.gesture) doGesture(r.gesture);
+        if (r.emote) showEmote(r.emote, 950);
+        seen.add(id); sectionCount++;
+        return;
+      }
+      if (!say(line, { ms: 4400, m: r.m, gesture: r.gesture, emote: r.emote, cooldown: 4200 })) return;
+      if (id === 'home') booted = true;
+      seen.add(id); sectionCount++;
+      if (sectionCount === 4) setTimeout(() => {
+        if (!S.sleeping && State.section === id && !isBusy() && settled()) say("You're giving this a proper read. Lovely.", { ms: 3400, m: 'soft', gesture: 'nod', cooldown: 9000 });
+      }, 5600);
+      if (sectionCount === 7) setTimeout(() => {
+        if (!S.sleeping && State.section === id && !isBusy() && settled()) say("A thorough reader. Roshan would approve.", { ms: 3200, m: 'proud', gesture: 'salute', cooldown: 9000 });
+      }, 5600);
+    };
+    setTimeout(announce, 900);
+  }
+  function hoverReaction(el) {
+    if (el.closest('#contact')) return { m: 'soft', gesture: 'wave', emote: 'heart' };
+    if (el.closest('#game') || el.matches('a[href*="game"]')) return { m: 'happy', gesture: 'celebrate' };
+    if (el.closest('#projects')) return { m: 'proud', gesture: 'point' };
+    if (el.closest('#certs')) return { m: 'proud', gesture: 'nod' };
+    if (el.closest('#skills')) return { m: 'think', gesture: 'think' };
+    if (el.id === 'avatar-stage') return { m: 'soft', gesture: 'wave' };
+    if (el.matches('.nav-btn')) return { m: 'curious', gesture: 'nod' };
+    return { m: 'curious', gesture: 'nod' };
+  }
+  // hover reactions — direct, warm, and spaced out
+  const hovered = new Map(); let certAt = -1e9, lastHoverSay = -1e9;
   document.addEventListener('mouseover', e => {
     const d = e.target.closest && e.target.closest('[data-bot]');
-    if (d) { const last = hovered.get(d) || 0, now = performance.now(); if (now - last > 25000) { if (say(d.dataset.bot, { ms: 3400 })) { hovered.set(d, now); if (Math.random() < .5) jump(); } } }
+    if (d) {
+      const last = hovered.get(d) || 0, now = performance.now();
+      if ((!last || now - last > 30000) && now - lastHoverSay > 2600) {
+        const r = d.getBoundingClientRect();
+        lookAt(r.left + r.width / 2, r.top + r.height / 2, 1600);
+        if (say(d.dataset.bot, { ms: 3600, cooldown: 0, direct: true, ...hoverReaction(d) })) {
+          hovered.set(d, now); lastHoverSay = now;
+        }
+      }
+    }
     const cc = e.target.closest && e.target.closest('.cert-card');
-    if (cc && performance.now() - certAt > 14000) {
-      certAt = performance.now();
-      const L = { 'Psychology': "Psychology? He's curious about people too.", 'Cloud & IoT': "Cloud badges. AWS and Azure.", 'Math for ML': "Calculus, algebra, probability, the unglamorous bits that matter.", 'Human skills': "Negotiation courses. Yes, really.", 'GenAI': "GenAI certs, with ethics included.", 'AI & ML': "Core ML. Wolfram, Michigan, LinkedIn…", 'Programming': "Python, SQL and friends.", 'Media': "Premiere Pro. He edits video too." };
-      say(L[cc.dataset.cat] || "Nice one.", { ms: 3000 });
+    if (cc && (!certAt || performance.now() - certAt > 18000) && performance.now() - lastHoverSay > 2600) {
+      const r = cc.getBoundingClientRect();
+      lookAt(r.left + r.width / 2, r.top + r.height / 2, 1500);
+      const L = {
+        'Psychology': "Psychology. People matter as much as the models.",
+        'Cloud & IoT': "Cloud fundamentals. The quiet work that gets AI shipped.",
+        'Math for ML': "Calculus, algebra, probability. The foundations.",
+        'Human skills': "Negotiation. Clear communication counts.",
+        'GenAI': "GenAI with ethics. That combination matters.",
+        'AI & ML': "Core machine learning, from a good mix of courses.",
+        'Programming': "Python, SQL, and the tools around them.",
+        'Media': "Premiere Pro. He edits his own video too."
+      };
+      if (say(L[cc.dataset.cat] || "Nice one.", { ms: 3200, cooldown: 0, direct: true, m: 'proud', gesture: 'nod' })) {
+        certAt = lastHoverSay = performance.now();
+      }
     }
   });
   // fast scroll
-  let fastAt = 0;
-  ticks.push(() => { if (Math.abs(State.vel) > 3000 && performance.now() - fastAt > 12000 && !S.sleeping) { fastAt = performance.now(); say("Whoa, slow down, I'm flying!", { ms: 2600, m: 'wow' }); } });
-  return { say, setMood, jump, wave: doWave, wake, section, lookAt };
+  let fastAt = -1e9;
+  ticks.push(() => {
+    if (Math.abs(State.vel) > 3000 && (!fastAt || performance.now() - fastAt > 18000) && !S.sleeping) {
+      fastAt = performance.now();
+      say("Steady on. The page isn't going anywhere.", { ms: 2600, m: 'concern', gesture: 'tilt' });
+    }
+  });
+  return { say, setMood, jump, wave: doWave, wake, section, lookAt, emote: showEmote };
 })();
 
 // section observer: nav highlight, chime, robot lines, chart shift
@@ -2167,8 +2621,9 @@ const Chat = (() => {
     q = q.trim(); if (!q || busy) return;
     const askMode = selectedMode();
     busy = true; input.value = ''; setChips([]);
-    addUser(q); SFX.send(); Bot.setMood('think');
-    const typing = document.createElement('div'); typing.className = 'msg bot dots'; typing.innerHTML = '<span></span><span></span><span></span>'; log.appendChild(typing); scroll();
+    addUser(q); SFX.send(); Bot.setMood('think'); Bot.emote('question', 950);
+    const typing = document.createElement('div'); typing.className = 'msg bot is-typing'; typing.setAttribute('role', 'status'); typing.setAttribute('aria-label', 'Bit is checking the notes');
+    typing.innerHTML = '<span class="typing-label">checking the notes</span><span class="dots"><span></span><span></span><span></span></span>'; log.appendChild(typing); scroll();
     await new Promise(r => setTimeout(r, 500 + Math.random() * 400));
     let r = answer(q, { mode: askMode, last: lastContext });
     const unknownPrefs = r.sources && r.sources[0] && r.sources[0].id === 'unknown_prefs';
@@ -2201,7 +2656,10 @@ const Chat = (() => {
         clearTimeout(timer);
       }
     }
-    typing.remove(); SFX.receive(); Bot.setMood(r.kind === 'miss' ? 'idle' : 'happy', 1800);
+    typing.remove(); SFX.receive();
+    const hit = r.kind !== 'miss';
+    Bot.setMood(hit ? 'proud' : 'soft', 2200);
+    if (hit) Bot.emote('spark', 1100);
     await addBot(r.text, r.sources, r.sec || null, r.mode);
     if (selectedMode() === askMode) {
       lastContext = r.sources && r.sources[0] ? { id: r.sources[0].id, mode: r.mode } : null;
@@ -2209,13 +2667,30 @@ const Chat = (() => {
     }
     busy = false; input.focus();
   }
-  function greet() { greeted = true; addBot(["Hey! I'm a grounded retrieval assistant over Roshan's public notes: projects, how he learns, what he's preparing for, and safe career context. Use the mode selector for technical, personal, interview, or learning answers. Sensitive memories are not in this public build."], null, null, 'portfolio').then(() => setChips(currentChips())); }
+  function greet() {
+    greeted = true;
+    addBot([
+      "Hi, I'm Bit, Roshan's note-reading copilot. I answer from his public notes.",
+      "Ask about his projects, how he learns, or what he's building next."
+    ], null, null, 'portfolio').then(() => setChips(currentChips()));
+  }
   function toggle(force) {
     open = typeof force === 'boolean' ? force : !open; State.chatOpen = open; panel.classList.toggle('open', open); $('#ask-btn').setAttribute('aria-pressed', open);
-    if (open) { if (!greeted) greet(); setTimeout(() => input.focus(), 300); SFX.pop(); Bot.setMood('happy', 1500); Bot.jump(); } else SFX.pop2();
+    if (open) {
+      if (!greeted) greet();
+      setTimeout(() => input.focus(), 300);
+      SFX.pop(); Bot.setMood('curious', 1800); Bot.wave(); Bot.jump();
+      const cr = panel.getBoundingClientRect();
+      Bot.lookAt(cr.left + cr.width / 2, cr.top + cr.height * .34, 1800);
+    } else {
+      SFX.pop2(); Bot.setMood('soft', 1200); Bot.wave();
+      Bot.lookAt(innerWidth / 2, innerHeight * .45, 900);
+      input.blur();
+      $('#ask-btn')?.focus({ preventScroll: true });
+    }
   }
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
-  input.addEventListener('input', () => { SFX.type(); Bot.setMood(input.value ? 'think' : 'idle'); });
+  input.addEventListener('input', () => { SFX.type(); Bot.setMood(input.value ? 'think' : 'curious'); });
   if (modeSel) modeSel.addEventListener('change', () => { lastContext = null; setChips(currentChips()); SFX.tick(); });
   $('#chat-close').addEventListener('click', () => toggle(false));
   $('#ask-btn').addEventListener('click', () => toggle());
@@ -2230,8 +2705,8 @@ const Chat = (() => {
 // ================= sound buttons =================
 (() => {
   const sfx = $('#sfx-btn'), amb = $('#amb-btn'), hint = $('#sound-hint');
-  sfx.addEventListener('click', () => { const on = !SFX.fx; SFX.setFx(on); sfx.setAttribute('aria-pressed', on); sfx.textContent = on ? '♪ SFX on' : '♪ SFX off'; if (on) Bot.say("Sound on! Beep boop.", { force: true }); });
-  amb.addEventListener('click', () => { const on = !SFX.amb; SFX.setAmb(on); amb.setAttribute('aria-pressed', on); amb.textContent = on ? '≈ Ambient on' : '≈ Ambient off'; if (on) SFX.setFx(SFX.fx || false); });
+  sfx.addEventListener('click', () => { const on = !SFX.fx; SFX.setFx(on); sfx.setAttribute('aria-pressed', on); sfx.textContent = on ? '♪ SFX on' : '♪ SFX off'; if (on) Bot.say("Sound on. I'll keep it gentle.", { force: true, ms: 2800, m: 'happy', gesture: 'nod' }); });
+  amb.addEventListener('click', () => { const on = !SFX.amb; SFX.setAmb(on); amb.setAttribute('aria-pressed', on); amb.textContent = on ? '≈ Ambient on' : '≈ Ambient off'; if (on) { SFX.setFx(SFX.fx || false); Bot.say("Ambient on. Quiet company.", { force: true, ms: 2600, cooldown: 0, m: 'soft', gesture: 'tilt' }); } });
   setTimeout(() => hint.classList.add('show'), 2500); setTimeout(() => hint.classList.remove('show'), 9000);
   sfx.addEventListener('click', () => hint.classList.remove('show'));
 })();
@@ -2257,6 +2732,7 @@ const Chat = (() => {
     updateUi();
     syncRxTheme();
     BG.setTheme(light);
+    Bot.say(light ? "Lights on. Same me." : "Lights low. Easier on the eyes.", { force: true, ms: 2800, m: 'soft', gesture: 'tilt' });
   };
   const pulse = () => { btn.classList.remove('is-pulsing'); void btn.offsetWidth; btn.classList.add('is-pulsing'); };
   const toggle = () => {
@@ -2650,6 +3126,28 @@ const Chat = (() => {
     // preview here avoids a blank stage if IO is delayed.
     start();
   }
+})();
+</script>
+<script>
+// Orbit story entry points: the floating orbit switch, the hero button and the footer link.
+(() => {
+  const openOrbit = () => {
+    const el = document.querySelector('beyond-the-code');
+    if (el && typeof el.open === 'function') { el.open(); return true; }
+    const sw = el?.shadowRoot?.querySelector('.btc-switch');
+    if (sw) { sw.click(); return true; }
+    return false;
+  };
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest?.('[data-open-beyond]');
+    if (!trigger) return;
+    event.preventDefault();
+    if (openOrbit()) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (openOrbit() || ++tries > 30) clearInterval(timer);
+    }, 100);
+  });
 })();
 </script>
 <script type="module" src="beyond/beyond.js"></script>

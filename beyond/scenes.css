@@ -1,0 +1,318 @@
+/* BEYOND THE CODE — miniature scene language
+   Five primitive families: orbit, node, block, exchange, bloom. */
+
+.btc-art { font-family: var(--btc-sans); }
+.btc-art .s-line {
+  fill: none;
+  stroke: var(--btc-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btc-art .s-strong { stroke: var(--btc-line-strong); }
+.btc-art .s-a { stroke: var(--btc-scene-a); }
+.btc-art .s-b { stroke: var(--btc-scene-b); }
+.btc-art .s-c { stroke: var(--btc-scene-c); }
+.btc-art .s-faint { opacity: .58; }
+.btc-art .f-ink { fill: var(--btc-ink); }
+.btc-art .f-soft { fill: var(--btc-ink-soft); }
+.btc-art .f-mute { fill: var(--btc-ink-mute); }
+.btc-art .f-a { fill: var(--btc-scene-a); }
+.btc-art .f-b { fill: var(--btc-scene-b); }
+.btc-art .f-c { fill: var(--btc-scene-c); }
+.btc-art .f-paper { fill: var(--btc-paper-2); }
+.btc-art .btc-svg-label {
+  font: 500 8px var(--btc-mono);
+  letter-spacing: .2em;
+  text-anchor: middle;
+  fill: var(--btc-ink-mute);
+}
+.btc-art .btc-anchor-dot { fill: none; stroke: none; }
+.btc-art .s-character-head { fill: #f3e6d1; stroke: rgba(15, 23, 42, .46); stroke-width: 1.1; }
+.btc-art .s-character-body { fill: #102033; stroke: var(--btc-line-strong); stroke-width: 1.2; }
+.btc-art .s-character-limb { fill: none; stroke: #102033; stroke-width: 4.4; stroke-linecap: round; }
+.btc-art .s-character-arm { fill: none; stroke: #102033; stroke-width: 3.4; stroke-linecap: round; }
+.btc-art .s-scarf { fill: none; stroke: var(--btc-scene-a); stroke-width: 3.6; stroke-linecap: round; }
+.btc-art .s-ground { fill: none; stroke: var(--btc-line); stroke-width: 1.2; stroke-dasharray: 1 7; }
+
+/* — scene 01 · curiosity — */
+.btc-s1 .btc-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcBob 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s1 .btc-react {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcReact 8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s1 .btc-float-big {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcFloatBig 10s ease-in-out infinite;
+}
+.btc-s1 .btc-walker-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: btcWalker 9s ease-in-out infinite;
+}
+.btc-s1 .btc-s1-links path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 1.8s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--d, .4s);
+}
+.btc-s1 .btc-land-ring {
+  fill: none;
+  stroke: var(--btc-scene-a);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.btc-stage.is-landed .btc-s1 .btc-land-ring { animation: btcLand 1.35s ease-out; }
+.btc-s1-questions text { dominant-baseline: middle; text-anchor: middle; }
+
+/* — scene 02 · network — */
+.btc-s2 .btc-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 1.5s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s2 .btc-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: btcNodeIn .8s cubic-bezier(.16, .84, .28, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s2 .btc-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcPulse 5.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s2 .btc-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcCore 8s ease-in-out infinite;
+}
+.btc-s2 .btc-mini-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcSpin 12s linear infinite;
+}
+.btc-s2 .btc-blip { animation: btcBlip 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* — scene 03 · building — */
+.btc-s3 .btc-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: btcBlockIn 1.7s cubic-bezier(.16, .84, .28, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s3 .btc-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 1.7s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--d, .5s);
+}
+.btc-s3 .btc-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: btcRise 3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s3 .btc-structure-pulse { animation: btcPulse 4.6s ease-in-out infinite; }
+.btc-s3 .btc-block-port { opacity: .7; animation: btcBlip 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* — scene 04 · mentoring — */
+.btc-s4 .btc-gift-move { animation: btcGift 10s cubic-bezier(.45, .05, .55, .95) infinite; }
+.btc-s4 .btc-gift-a { animation: btcGiftA 10s ease-in-out infinite; }
+.btc-s4 .btc-gift-b { opacity: 0; animation: btcGiftB 10s ease-in-out infinite; }
+.btc-s4 .btc-gift-halo { animation: btcGiftHalo 10s ease-in-out infinite; }
+.btc-s4 .btc-nod {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: btcNod 10s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s4 .btc-node-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcPulse 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s4 .btc-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 2s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s4 .btc-gift-shadow { animation: btcGiftShadow 10s ease-in-out infinite; }
+
+/* — scene 05 · exploration — */
+.btc-s5 .btc-motif {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcMotif 11s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.btc-s5 .btc-travel-dot {
+  offset-path: path('M 0 0 C 55 -100 128 -98 170 20 C 212 138 306 104 338 -2');
+  offset-rotate: 0deg;
+  animation: btcTravel 12s cubic-bezier(.45, .05, .55, .95) infinite;
+  filter: drop-shadow(0 0 6px var(--btc-scene-a));
+}
+.btc-s5 .btc-vein {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 2.4s cubic-bezier(.2, .7, .2, 1) both .45s;
+}
+.btc-s5 .btc-cell-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcSpin 30s linear infinite;
+}
+.btc-s5 .btc-bloom-dot { animation: btcBlip 5.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* — scene 06 · next — */
+.btc-s6 .btc-camera {
+  transform-box: view-box;
+  transform-origin: 32% 64%;
+  animation: btcPullBack 12s cubic-bezier(.16, .7, .2, 1) both;
+}
+.btc-s6 .btc-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: btcDraw 2.2s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s6 .btc-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: btcNodeIn 1s cubic-bezier(.16, .84, .28, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.btc-s6 .btc-core-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btcPulse 6s ease-in-out infinite;
+}
+.btc-s6 .btc-final-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: btcWalker 11s ease-in-out infinite;
+}
+.btc-s6 .btc-node-drift { animation: btcBlip 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* pause all scene animation while hidden */
+.btc-overlay:not(.is-open) .btc-art *,
+.btc-scene:not(.is-active) .btc-art * {
+  animation-play-state: paused !important;
+}
+
+@keyframes btcBob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+@keyframes btcReact {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35% { transform: translate(2px, -5px) scale(1.035); }
+  65% { transform: translate(-2px, 2px) scale(.985); }
+}
+@keyframes btcFloatBig {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(-9px) rotate(.6deg); }
+}
+@keyframes btcWalker {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(3px, -2px) rotate(1.2deg); }
+  55% { transform: translate(1px, 0) rotate(-.7deg); }
+  78% { transform: translate(-2px, -1px) rotate(.4deg); }
+}
+@keyframes btcDraw { to { stroke-dashoffset: 0; } }
+@keyframes btcNodeIn {
+  from { opacity: 0; transform: scale(.48); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes btcPulse {
+  0%, 100% { opacity: .22; transform: scale(.94); }
+  50% { opacity: .62; transform: scale(1.08); }
+}
+@keyframes btcCore {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.035) rotate(2deg); }
+}
+@keyframes btcBlip {
+  0%, 100% { opacity: .25; }
+  45% { opacity: 1; }
+  55% { opacity: .9; }
+}
+@keyframes btcBlockIn {
+  0% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg)); }
+  28% { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0); }
+}
+@keyframes btcRise {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes btcGift {
+  0%, 8% { transform: translate(0, 0); }
+  22% { transform: translate(88px, -54px); }
+  36%, 50% { transform: translate(188px, -4px); }
+  64% { transform: translate(88px, -54px); }
+  78%, 100% { transform: translate(0, 0); }
+}
+@keyframes btcGiftA {
+  0%, 33% { opacity: 1; transform: rotate(0deg); }
+  40%, 55% { opacity: 0; transform: rotate(90deg); }
+  62%, 100% { opacity: 1; transform: rotate(0deg); }
+}
+@keyframes btcGiftB {
+  0%, 35% { opacity: 0; transform: rotate(-45deg) scale(.72); }
+  42%, 54% { opacity: 1; transform: rotate(0deg) scale(1); }
+  61%, 100% { opacity: 0; transform: rotate(45deg) scale(.72); }
+}
+@keyframes btcGiftHalo {
+  0%, 8%, 78%, 100% { opacity: .22; transform: scale(.8); }
+  20%, 64% { opacity: .55; transform: scale(1.05); }
+  36%, 50% { opacity: .72; transform: scale(1.18); }
+}
+@keyframes btcGiftShadow {
+  0%, 100% { opacity: .16; }
+  36%, 50% { opacity: .34; }
+}
+@keyframes btcNod {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(2deg); }
+  34% { transform: rotate(-1deg); }
+  55% { transform: rotate(1.5deg); }
+  72% { transform: rotate(0); }
+}
+@keyframes btcMotif {
+  0%, 100% { transform: translateY(0); opacity: .82; }
+  42% { transform: translateY(-7px); opacity: 1; }
+}
+@keyframes btcTravel {
+  0%, 8% { offset-distance: 0%; opacity: 0; }
+  13% { opacity: 1; }
+  44% { offset-distance: 48%; opacity: 1; }
+  82% { offset-distance: 100%; opacity: 1; }
+  90%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes btcPullBack {
+  0% { transform: scale(1.24) translate(-18px, 22px); }
+  45% { transform: scale(1.08) translate(-5px, 4px); }
+  100% { transform: scale(.98) translate(0, 0); }
+}
+@keyframes btcLand {
+  0% { opacity: .7; transform: scale(.55); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
