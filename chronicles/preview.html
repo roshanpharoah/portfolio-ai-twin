@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE ROSHAN CHRONICLES · Asset preview</title>
+<style>
+  body{margin:0;background:#02040a;color:#e8eefc;font-family:'Space Grotesk',system-ui,sans-serif;padding:2rem;line-height:1.5}
+  h1{font-size:clamp(1.4rem,4vw,2.2rem)} code{background:#0a1422;padding:.1rem .35rem;border-radius:5px;color:#a5f3fc}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid rgba(150,200,255,.18);border-radius:14px;padding:1rem;background:rgba(10,16,28,.5)}
+  .note{color:#9fb4cf;font-size:.9rem}.honest{color:#fcd34d}
+</style>
+</head>
+<body>
+  <h1>THE ROSHAN CHRONICLES — Asset preview</h1>
+  <p class="note">Chapter 01 currently pairs supplied <code>background.webp</code> + transparent <code>midground.webp</code> with a procedural stylized-SVG protagonist, procedural foreground/effects layers, and Web Audio/Speech fallback.
+  See <code>assets/manifest.json</code>, <code>ASSETS.md</code>, and <code>character-spec.md</code>.
+  <span class="honest">Chapters 02–07 artwork, rigged 3D/sprite character clips, Chapter 01 foreground art, and final recorded audio are still missing; the full movie is not finished.</span></p>
+  <div class="grid">
+    <div class="card"><h3>Chapter 01 supplied</h3><p class="note"><code>chapter-01/background.webp</code> (67 KB), <code>chapter-01/midground.webp</code> (64 KB), plus visual character references <code>roshan-character-concept.png</code> and <code>roshan-turnaround.png</code> (not shipped in-scene).</p></div>
+    <div class="card"><h3>Active fallbacks</h3><p class="note">Independent <code>.rc-layer-char</code> seated-to-typing SVG Roshan, <code>.rc-layer-fg</code> depth framing, <code>.rc-layer-fx</code> lighting/GSAP portal, and Chapters 02–07 Canvas 2D scenes.</p></div>
+    <div class="card"><h3>Missing visual assets</h3><p class="note"><code>roshan.glb</code> (rigged + named clips) or transparent pose sequences, <code>chapter-01/foreground.webp</code>, and Chapters 02–07 environment layers.</p></div>
+    <div class="card"><h3>Missing audio assets</h3><p class="note"><code>assets/sound/chapter-0X/narration.mp3</code>, <code>music.mp3</code>, <code>ambience.mp3</code>, <code>subtitles.json</code>, and <code>sfx/*.mp3</code>.</p></div>
+  </div>
+  <p class="note" style="margin-top:1.5rem">Run <code>npm start</code> → <a style="color:#67e8f9" href="./index.html">/chronicles/</a> · main site <a style="color:#67e8f9" href="../index.html">↑</a></p>
+</body>
+</html>

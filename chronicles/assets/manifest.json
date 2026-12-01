@@ -1,0 +1,109 @@
+{
+  "version": "1.1.0",
+  "project": "THE ROSHAN CHRONICLES",
+  "honestStatus": "Chapter 01 uses supplied/generated background and midground layers plus procedural SVG character, foreground framing, atmospheric effects, and Web Audio/Speech fallbacks. Chapters 02-07 remain procedural until real assets are supplied.",
+  "referencesOnly": [
+    {
+      "path": "chronicles/assets/character/roshan-character-concept.png",
+      "type": "image/png",
+      "dimensions": "1672x941",
+      "bytes": 2423951,
+      "inScene": false,
+      "role": "Primary approved character concept board (visual reference only)"
+    },
+    {
+      "path": "chronicles/assets/character/roshan-turnaround.png",
+      "type": "image/png",
+      "dimensions": "1376x768",
+      "bytes": 1071463,
+      "inScene": false,
+      "role": "4-view studio turnaround sheet derived from 1691432513528.jpeg and concept board (visual reference only)"
+    },
+    {
+      "path": "chronicles/assets/character/Roshan Coding in a Chair.png",
+      "type": "image/png",
+      "dimensions": "1536x1024",
+      "bytes": 1435564,
+      "colorMode": "RGBA",
+      "transparentBackground": true,
+      "alphaExtrema": [0, 254],
+      "inScene": false,
+      "readyForRuntime": false,
+      "role": "Chapter 01 seated-typing pose concept asset (visual reference only; requested path roshan-sitting-typing-concept.png was not present on disk)",
+      "limitations": [
+        "Background has genuine RGBA transparency (alpha 0..254; 0 fully opaque 255 pixels) rather than an opaque backdrop, but still requires edge/alpha verification before any compositing",
+        "Rolling black office chair and silver laptop (with lid logo) are baked into the pose, conflicting with separate midground desk/monitor assets",
+        "Not ready for runtime compositing",
+        "Static concept reference only, not an animation sprite or rigged 3D clip"
+      ]
+    }
+  ],
+  "character": {
+    "pipeline": "procedural-svg-fallback",
+    "suppliedRuntimeAssets": [],
+    "missingProductionAssets": [
+      "chronicles/assets/character/roshan.glb (rigged 3D model with named clips: Idle, Walk, Run, Sit, Type, LookAround, Point, Wave, Think, Salute, TransitionIn, TransitionOut)",
+      "chronicles/assets/character/roshan.sitting.webp (or transparent 2D sprite sequence)",
+      "chronicles/assets/character/roshan.typing.webp (or transparent 2D sprite sequence)",
+      "chronicles/assets/character/roshan.looking-around.webp"
+    ]
+  },
+  "chapters": {
+    "01": {
+      "title": "The Beginning: A Mind Full of Questions",
+      "durationSeconds": 40,
+      "lazyLoad": false,
+      "layers": {
+        "background": {
+          "status": "supplied",
+          "primary": "assets/environments/chapter-01/background.webp",
+          "fallback": "assets/environments/chapter-01/background.png",
+          "dimensions": "1376x768",
+          "webpBytes": 67568,
+          "pngBytes": 2031463
+        },
+        "midground": {
+          "status": "supplied",
+          "primary": "assets/environments/chapter-01/midground.webp",
+          "fallback": "assets/environments/chapter-01/midground.png",
+          "dimensions": "1376x768",
+          "transparentAlpha": true,
+          "webpBytes": 64702,
+          "pngBytes": 1050771
+        },
+        "character": {
+          "status": "procedural-svg-fallback",
+          "notes": "Independent .rc-layer-char seated-to-typing Roshan SVG matching verified reference identity; never baked into environment images."
+        },
+        "foreground": {
+          "status": "missing-using-procedural-fallback",
+          "expectedPath": "assets/environments/chapter-01/foreground.webp"
+        },
+        "effects": {
+          "status": "procedural-css-gsap",
+          "notes": "Independent .rc-layer-fx ambient cyan/amber lighting bloom, floating dust motes, and GSAP monitor expansion portal."
+        }
+      },
+      "audio": {
+        "narration": null,
+        "music": null,
+        "ambience": null,
+        "subtitles": null,
+        "missingFiles": [
+          "chronicles/assets/sound/chapter-01/narration.mp3",
+          "chronicles/assets/sound/chapter-01/music.mp3",
+          "chronicles/assets/sound/chapter-01/ambience.mp3",
+          "chronicles/assets/sound/chapter-01/subtitles.json",
+          "chronicles/assets/sound/chapter-01/sfx/typing.mp3",
+          "chronicles/assets/sound/chapter-01/sfx/transition.mp3"
+        ]
+      }
+    },
+    "02": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-02/" },
+    "03": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-03/" },
+    "04": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-04/" },
+    "05": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-05/" },
+    "06": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-06/" },
+    "07": { "lazyLoad": true, "status": "procedural-fallback", "missingDir": "chronicles/assets/environments/chapter-07/" }
+  }
+}
