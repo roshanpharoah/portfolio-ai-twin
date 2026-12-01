@@ -123,13 +123,15 @@
   #bot { position: fixed; left: 0; bottom: 6px; width: 86px; z-index: 55; pointer-events: none; will-change: transform; transition: opacity .35s ease; }
   #bot.obscured { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
   #bot-svg { --jet: .35; --trail: 0; display: block; width: 100%; height: auto; overflow: visible; pointer-events: auto;
-    transform-origin: 50% 50%; opacity: 0; transition: opacity .65s ease; }
+    transform-origin: 50% 50%; opacity: 0; transition: opacity .65s ease;
+    filter: drop-shadow(0 10px 24px rgba(34,211,238,.30)) drop-shadow(0 0 14px rgba(99,102,241,.20)); }
   #bot-svg.bot-ready { opacity: 1; }
-  #bot-main { transform-box: fill-box; transform-origin: 50% 48%; will-change: transform; }
+  #bot-main { transform-box: fill-box; transform-origin: 50% 48%; will-change: transform; transform-style: preserve-3d; }
   #bot-bubble { position: absolute; bottom: 100%; left: 0; margin-bottom: 4px; width: max-content; max-width: 210px; padding: .5rem .75rem;
-    border-radius: 14px 14px 14px 4px; background: rgba(15,23,42,.94); border: 1px solid rgba(34,211,238,.4); color: #e2e8f0;
+    border-radius: 14px 14px 14px 4px; background: linear-gradient(135deg, rgba(15,23,42,.92), rgba(8,28,40,.92)); border: 1px solid rgba(34,211,238,.45); color: #e2e8f0;
     font: 500 .8rem/1.35 'Space Grotesk', sans-serif; opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .25s, transform .25s;
-    pointer-events: none; box-shadow: 0 10px 30px -10px rgba(34,211,238,.45); }
+    pointer-events: none; box-shadow: 0 10px 30px -10px rgba(34,211,238,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5); }
   #bot-bubble.show { opacity: 1; transform: none; }
   #bot-bubble.obscured { opacity: 0; visibility: hidden; }
   #bot-bubble.right { left: auto; right: 0; border-radius: 14px 14px 4px 14px; }
@@ -177,6 +179,14 @@
   #bot-svg.emote-heart #emote-heart { animation: botEmoteHeart 1.05s ease-out forwards; }
   #bot-svg.emote-spark #emote-spark { animation: botEmoteSpark .95s ease-out forwards; }
   #bot-svg.emote-question #emote-question { animation: botEmoteQuestion 1.15s ease-out forwards; }
+  #bot-svg.emote-star #emote-star { animation: botEmoteSpark .95s ease-out forwards; }
+  #bot-svg.emote-exclaim #emote-exclaim { animation: botEmoteQuestion 1.05s ease-out forwards; }
+  #bot-svg.emote-note #emote-note { animation: botEmoteSpark .95s ease-out forwards; }
+  .emote-star path { fill: #fcd34d; stroke: #fef3c7; stroke-width: .7; }
+  .emote-exclaim text { font: 700 12px 'JetBrains Mono', monospace; fill: #fb7185; paint-order: stroke; stroke: #020617; stroke-width: 2.4px; }
+  .emote-note path { stroke: #67e8f9; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #bot-halo { transform-box: fill-box; transform-origin: center; animation: haloSpin 14s linear infinite; opacity: .85; }
+  @keyframes haloSpin { to { transform: rotate(360deg); } }
   #core { animation: pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   #ant { animation: antPulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   #zzz text { font: 700 11px 'JetBrains Mono', monospace; fill: #67e8f9; animation: zz 2s ease-in-out infinite; }
@@ -202,6 +212,7 @@
     #core, #ant, #zzz text { animation: none; }
     #bot, #bot-svg { transition: none; }
     .emote { animation: none !important; opacity: 0 !important; }
+    #bot-halo { animation: none; }
     .jet { transform: scaleY(.4); }
     #flight-trail { opacity: 0; }
   }
@@ -601,6 +612,26 @@
     #theme-toggle, #theme-toggle .theme-icon { transition: none !important; }
     #theme-sun { transition: none !important; }
   }
+
+  /* THE ROSHAN CHRONICLES — small cinematic entry emblem */
+  @view-transition { navigation: auto; }
+  .chronicles-emblem { --c: 22d3ee; position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; margin-left: .15rem;
+    border-radius: 9999px; border: 1px solid rgba(34,211,238,.45); background: radial-gradient(circle at 50% 50%, rgba(34,211,238,.10), rgba(2,6,23,.6)); cursor: pointer;
+    color: #67e8f9; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; flex-shrink: 0; }
+  .chronicles-emblem:hover { transform: translateY(-1px) scale(1.06); border-color: #22d3ee; box-shadow: 0 0 0 1px rgba(34,211,238,.3), 0 8px 26px -10px rgba(34,211,238,.65); }
+  .chronicles-emblem:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+  .chronicles-emblem svg { width: 20px; height: 20px; display: block; }
+  .chronicles-emblem .cine-ring { transform-origin: 50% 50%; transition: transform .5s; }
+  .chronicles-emblem:hover .cine-ring { transform: rotate(60deg); }
+  .chronicles-emblem .cine-play { transform-origin: 50% 50%; filter: drop-shadow(0 0 4px rgba(34,211,238,.8)); }
+  /* cinematic light sweep */
+  .chronicles-emblem::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+    transform: translateX(-140%); transition: transform .7s ease; }
+  .chronicles-emblem:hover::after { transform: translateX(140%); }
+  html.light .chronicles-emblem { background: radial-gradient(circle at 50% 50%, rgba(8,145,178,.12), rgba(255,255,255,.7)); border-color: rgba(8,145,178,.4); color: #0e7490; }
+  @media (prefers-reduced-motion: reduce) { .chronicles-emblem, .chronicles-emblem::after, .chronicles-emblem .cine-ring { transition: none; } .chronicles-emblem:hover { transform: none; } .chronicles-emblem:hover::after { transform: translateX(-140%); } }
+  /* hide on very narrow to keep nav calm */
+  @media (max-width: 380px) { .chronicles-emblem { display: none; } }
 </style>
 </head>
 <body class="font-display antialiased">
@@ -631,6 +662,13 @@
       <a href="game/index.html" class="nav-btn" style="border-color:rgba(34,211,238,.45);color:#67e8f9" title="Play Neon Drift" data-bot="Need a breather? Neon Drift is his. Built from scratch.">▶ Game</a>
       <a href="articles/index.html" class="nav-btn" style="border-color:rgba(129,140,248,.5);color:#c7d2fe" title="Live AI &amp; Tech Shelf" aria-label="Live AI and Tech Shelf" data-bot="A fresh shelf of AI and tech. No doom-scrolling required.">◈ <span class="nav-shelf-long">AI Shelf</span><span class="nav-shelf-short">AI</span></a>
       <button id="ask-btn" class="nav-btn" style="border-color:rgba(99,102,241,.6);color:#c7d2fe" title="Ask my notes" aria-label="Ask my notes">✦ <span class="nav-ask-long">Ask my notes</span><span class="nav-ask-short">Notes</span></button>
+      <button type="button" class="chronicles-emblem" data-open-chronicles data-bot="THE ROSHAN CHRONICLES. A cinematic short film about me." title="Enter My Story" aria-label="Enter My Story — THE ROSHAN CHRONICLES">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+          <circle class="cine-ring" cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3.4"/>
+          <circle cx="12" cy="12" r="5.4" stroke="currentColor" stroke-width="1.1" stroke-opacity=".55"/>
+          <path class="cine-play" d="M10 8.6l5 3.4-5 3.4z" fill="currentColor"/>
+        </svg>
+      </button>
     </div>
   </div>
 </nav>
@@ -1488,7 +1526,11 @@
       <g class="emote" id="emote-heart"><path d="M0 9.5 C-8 3 -10.5 -4 -4.5 -7.5 C-1.5 -9.2 0 -6.5 0 -4.5 C0 -6.5 1.5 -9.2 4.5 -7.5 C10.5 -4 8 3 0 9.5Z"/></g>
       <g class="emote" id="emote-spark"><path d="M0 -10 L2.3 -2.3 L10 0 L2.3 2.3 L0 10 L-2.3 2.3 L-10 0 L-2.3 -2.3Z"/></g>
       <g class="emote" id="emote-question"><text x="0" y="4" text-anchor="middle">?</text></g>
+      <g class="emote" id="emote-star"><path d="M0 -11 L2.8 -3.4 L11 -3.4 L4.4 1.9 L6.8 10 L0 5 L-6.8 10 L-4.4 1.9 L-11 -3.4 L-2.8 -3.4Z"/></g>
+      <g class="emote" id="emote-exclaim"><text x="0" y="4" text-anchor="middle">!</text></g>
+      <g class="emote" id="emote-note"><path d="M3 -9 L3 5 M3 -9 L9 -7 L9 -3 L3 -5 M3 5 A3 3 0 1 1 0 5 A3 3 0 0 1 3 5Z" fill="none"/></g>
     </g>
+    <g id="bot-halo" aria-hidden="true"><ellipse cx="50" cy="120" rx="34" ry="6.5" fill="none" stroke="#22d3ee" stroke-width="1" stroke-opacity=".38" stroke-dasharray="3 5"/></g>
   </svg>
 </div>
 
@@ -2029,7 +2071,7 @@ const Bot = (() => {
     lookX: null, lookY: 0, lookUntil: 0, sleeping: false, route: 0, inTransit: true, boostUntil: 0,
     nextDecision: performance.now() + 1300, nextThought: performance.now() + 9000, nextScan: performance.now() + 9000, metCursor: false, nod: 0,
     dance: 0, step: 0, spin: 0, lean: 0,
-    wpX: 16, wpY: 0, walkMode: false,
+    wpX: 16, wpY: 0, walkMode: false, tiltX: 0, tiltY: 0,
     pose: { l: 0, r: 0, head: 0 }, targetPose: { l: 0, r: 0, head: 0 } };
   let lastSay = -1e9, hideT, moodT, poseT, emoteT, mood = 'idle', booted = false;
   let playKind = '', playUntil = 0, nextPlay = performance.now() + 5200, playStart = 0, playIndex = 0, loopMotion = null;
@@ -2054,6 +2096,7 @@ const Bot = (() => {
   const isBusy = () => State.chatOpen || document.hidden ||
     !!document.querySelector('world-atlas[open]') ||
     !!document.querySelector('beyond-the-code')?.shadowRoot?.querySelector('.btc-overlay.is-open') ||
+    !!document.querySelector('roshan-chronicles')?._open ||
     /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') ||
     !!document.activeElement?.isContentEditable;
   function safeArea(sz = size(), compact = innerWidth < 1024) {
@@ -2139,7 +2182,7 @@ const Bot = (() => {
   function showEmote(kind, ms = 1100) {
     if (RM || !kind) return;
     const cls = 'emote-' + kind;
-    svg.classList.remove('emote-heart', 'emote-spark', 'emote-question');
+    svg.classList.remove('emote-heart', 'emote-spark', 'emote-question', 'emote-star', 'emote-exclaim', 'emote-note');
     void svg.getBoundingClientRect();
     svg.classList.add(cls);
     clearTimeout(emoteT);
@@ -2373,7 +2416,15 @@ const Bot = (() => {
     svg.style.transform = `scaleX(${faceScale.toFixed(3)})`;
     if (emoteQ) emoteQ.setAttribute('transform', svg.classList.contains('emote-question') && S.face < 0 ? 'scale(-1 1)' : '');
     wrap.classList.toggle('home-rail', State.section === 'home');
-    main.style.transform = `rotate(${(bank + S.spin + S.lean + danceBeat * 2.4).toFixed(2)}deg)`;
+    // 3D holographic tilt toward the cursor
+    const tcx = S.x + sz / 2, tcy = innerHeight - 6 - sz * .72 + S.y + bob;
+    const lookT = (S.lookX !== null && now < S.lookUntil);
+    const lx = lookT ? S.lookX : State.mx, ly = lookT ? S.lookY : State.my;
+    const tiltYTarget = RM ? 0 : clamp((lx - tcx) / 220, -1, 1) * 10 * Math.sign(S.face || 1);
+    const tiltXTarget = RM ? 0 : clamp(-(ly - tcy) / 280, -1, 1) * 10;
+    S.tiltY += (tiltYTarget - S.tiltY) * (1 - Math.exp(-dt / 160));
+    S.tiltX += (tiltXTarget - S.tiltX) * (1 - Math.exp(-dt / 160));
+    main.style.transform = `perspective(600px) rotateX(${S.tiltX.toFixed(2)}deg) rotateY(${S.tiltY.toFixed(2)}deg) rotate(${(bank + S.spin + S.lean + danceBeat * 2.4).toFixed(2)}deg)`;
     svg.style.setProperty('--jet', thrust.toFixed(2));
     svg.style.setProperty('--repulsor', (.55 + thrust * .4).toFixed(2));
     svg.style.setProperty('--trail', RM ? '0' : clamp((speed - 70) / 320, 0, .8).toFixed(2));
@@ -2498,6 +2549,7 @@ const Bot = (() => {
   document.addEventListener('click', e => {
     const target = e.target;
     if (!target || (target.closest && target.closest('#bot'))) return;   // Bit handles its own clicks
+    if (document.querySelector('roshan-chronicles')?._open) return;       // don't react over an open Chronicles
     const inChat = !!(target.closest && target.closest('#chat'));
     const d = target.closest && target.closest('[data-bot]');
     const interactive = target.closest && target.closest('a,button,[role="button"],input,select,textarea,label,.fchip,.step-btn,.cert-card');
@@ -2512,7 +2564,7 @@ const Bot = (() => {
       S.inTransit = true; S.walkMode = false;
       S.nextDecision = performance.now() + 4000;
     }
-    const emote = r.emote || ['spark', 'heart', 'question'][clickAt % 3];
+    const emote = r.emote || ['spark', 'heart', 'question', 'star', 'exclaim', 'note'][clickAt % 6];
     showEmote(emote, 1000);
     doGesture(r.gesture);
     setMood(r.m || 'curious', 1800);
@@ -3231,6 +3283,27 @@ const Chat = (() => {
 })();
 </script>
 <script type="module" src="beyond/beyond.js"></script>
+<!-- THE ROSHAN CHRONICLES — additive cinematic experience; nothing above is replaced -->
+<roshan-chronicles></roshan-chronicles>
+<script type="module" src="chronicles/chronicles.js"></script>
+<script>
+  // open THE ROSHAN CHRONICLES fullscreen
+  (() => {
+    const openChronicles = () => {
+      const el = document.querySelector('roshan-chronicles');
+      if (el && typeof el.open === 'function') { el.open(); return true; }
+      return false;
+    };
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest?.('[data-open-chronicles]');
+      if (!trigger) return;
+      event.preventDefault();
+      let tries = 0;
+      if (openChronicles()) return;
+      const timer = setInterval(() => { if (openChronicles() || ++tries > 30) clearInterval(timer); }, 100);
+    });
+  })();
+</script>
 <script type="module" src="atlas/atlas.js"></script>
 </body>
 </html>

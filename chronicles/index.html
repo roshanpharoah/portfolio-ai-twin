@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE ROSHAN CHRONICLES · Roshan B</title>
+<meta name="description" content="An interactive cinematic biographical experience about Roshan B — curiosity, computation, building, mentoring, and everything beyond." />
+<meta name="theme-color" content="#02040a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302040a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Cpath d='M14 11l6 5-6 5z' fill='%2322d3ee'/%3E%3C/svg%3E" />
+<style>
+  html,body{margin:0;height:100%;background:#02040a;color:#e8eefc;font-family:'Space Grotesk',Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+  .rc-fallback{max-width:760px;margin:0 auto;padding:12vh 1.5rem;text-align:center}
+  .rc-fallback h1{font-size:clamp(1.6rem,5vw,3rem);letter-spacing:.03em}
+</style>
+<script>
+  // apply saved portfolio theme if present
+  try { if (localStorage.getItem('roshan-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+  <roshan-chronicles standalone>
+    <div class="rc-fallback">
+      <h1>THE ROSHAN CHRONICLES</h1>
+      <p>Loading the cinematic experience… JavaScript is required. You can also <a style="color:#67e8f9" href="../index.html">return to the portfolio</a>.</p>
+    </div>
+  </roshan-chronicles>
+  <noscript><p style="text-align:center;padding:2rem">JavaScript is required for THE ROSHAN CHRONICLES. <a style="color:#67e8f9" href="../index.html">Return to portfolio</a>.</p></noscript>
+  <script type="module" src="./chronicles.js"></script>
+</body>
+</html>
