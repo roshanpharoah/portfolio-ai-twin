@@ -76,8 +76,8 @@
   html.light .project-badge { color: #0e7490; border-color: rgba(8,145,178,.3); }
   html.light .project-link { background: rgba(255,255,255,.55); border-color: rgba(100,116,139,.25); color: #334155; }
   html.light .project-link:hover { background: rgba(8,145,178,.08); border-color: #0891b2; color: #0e7490; }
-  html.light .project-link-primary { color: #fff; }
-  html.light .project-link-primary:hover { color: #fff; }
+  html.light .project-link-primary { background: linear-gradient(135deg,#6366f1,#0e7490); border-color: rgba(103,232,249,.35); color: #fff; }
+  html.light .project-link-primary:hover { background: linear-gradient(135deg,#4f46e5,#0e7490); border-color: rgba(103,232,249,.55); color: #fff; }
   html.light .project-link.is-muted { color: #94a3b8; border-color: transparent; background: transparent; }
   .timeline-line { background: linear-gradient(to bottom,#6366f1,#22d3ee,transparent); }
   .nav-btn { font-family: 'JetBrains Mono', monospace; font-size: .7rem; padding: .4rem .75rem; border-radius: 9999px; border: 1px solid rgba(148,163,184,.25); color: #94a3b8; transition: all .25s; white-space: nowrap; }
@@ -1267,6 +1267,36 @@
           </div>
         </div>
       </article>
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="Receipts and seating charts to checked JSON. No invented data.">
+        <div class="spotlight"></div><div class="tilt-inner">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-xl font-bold leading-snug">LiveLens (Paperwork): Real-time Visual Document Intelligence</h3>
+            <span class="project-badge">OCR</span>
+          </div>
+          <p class="text-slate-400 text-sm">CPU-first visual document intelligence: receipts, handwritten/printed ledgers, campus seating charts and notices to confidence-scored structured JSON. FastAPI + OpenCV + PaddleOCR/RapidOCR with document-quad detection, perspective warp, live camera scanning, editable tables, arithmetic + record validation, deduplicated SQLite history, roll-number lookup, and CSV/JSON export. Missing fields stay Unknown; nothing is fabricated.</p>
+          <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3"><div><div class="text-2xl font-bold glow-text">2</div><div class="text-xs text-slate-400">scanner modes</div></div><div><div class="text-2xl font-bold glow-text">4</div><div class="text-xs text-slate-400">OCR engines (CPU)</div></div><div><div class="text-2xl font-bold glow-text">0</div><div class="text-xs text-slate-400">cloud APIs needed</div></div></div>
+          <div class="mt-5 flex flex-wrap gap-2"><span class="chip">FastAPI</span><span class="chip">OpenCV</span><span class="chip">PaddleOCR</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">SQLite</span></div>
+          <div class="project-links">
+            <a class="project-link project-link-primary" href="demos/livelens/index.html">Play demo <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://github.com/roshanpharoah/livelens" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="tilt-card reveal relative glass rounded-3xl p-8 hoverable overflow-hidden" data-bot="The real churn model, re-implemented in pure JS.">
+        <div class="spotlight"></div><div class="tilt-inner">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-xl font-bold leading-snug">Customer Churn Prediction with TensorFlow</h3>
+            <span class="project-badge">ML</span>
+          </div>
+          <p class="text-slate-400 text-sm">Leakage-safe churn classifier on the IBM Telco dataset: scikit-learn preprocessing (train-only median imputation + standardization + one-hot), Keras MLP 64→32→1 with BatchNorm + Dropout, class weights, validation-only threshold tuning, a FastAPI inference service with a dependency-free UI, Docker, and CI. The browser demo runs the actual exported weights in pure JavaScript, matching the Python model to ~1e-8.</p>
+          <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3"><div><div class="text-2xl font-bold glow-text">0.84</div><div class="text-xs text-slate-400">ROC-AUC held-out</div></div><div><div class="text-2xl font-bold glow-text">75.8%</div><div class="text-xs text-slate-400">accuracy @ tuned threshold</div></div><div><div class="text-2xl font-bold glow-text">45</div><div class="text-xs text-slate-400">encoded features</div></div></div>
+          <div class="mt-5 flex flex-wrap gap-2"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">scikit-learn</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
+          <div class="project-links">
+            <a class="project-link project-link-primary" href="demos/customer-churn/index.html">Play demo <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://github.com/roshanpharoah/customer-churn-tensorflow" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1997,13 +2027,14 @@ const Bot = (() => {
   })();
   const S = { x: 16, y: 0, vx: 0, vy: 0, targetX: 16, targetY: 0, face: 1, wave: 0,
     lookX: null, lookY: 0, lookUntil: 0, sleeping: false, route: 0, inTransit: true, boostUntil: 0,
-    nextDecision: performance.now() + 1300, nextThought: performance.now() + 16000, nextScan: performance.now() + 9000, metCursor: false, nod: 0,
+    nextDecision: performance.now() + 1300, nextThought: performance.now() + 9000, nextScan: performance.now() + 9000, metCursor: false, nod: 0,
     dance: 0, step: 0, spin: 0, lean: 0,
+    wpX: 16, wpY: 0, walkMode: false,
     pose: { l: 0, r: 0, head: 0 }, targetPose: { l: 0, r: 0, head: 0 } };
   let lastSay = -1e9, hideT, moodT, poseT, emoteT, mood = 'idle', booted = false;
   let playKind = '', playUntil = 0, nextPlay = performance.now() + 5200, playStart = 0, playIndex = 0, loopMotion = null;
   // Cycle the idle repertoire so dancing, walking and aerobatics all get a turn.
-  const PLAY_CYCLE = ['dance', 'walk', 'loop', 'spin', 'wave', 'nod', 'dance', 'salute', 'point', 'walk'];
+  const PLAY_CYCLE = ['dance', 'walk', 'loop', 'spin', 'wave', 'nod', 'dance', 'salute', 'point', 'walk', 'shrug', 'tilt', 'celebrate', 'spin', 'dance', 'walk'];
   const said = new Set();
   const M = { x: innerWidth / 2, y: innerHeight / 2, last: -1e9, vx: 0, vy: 0, t: performance.now() };
   const size = () => innerWidth <= 360 ? 40 : innerWidth < 1024 ? 48 : 86;
@@ -2025,41 +2056,53 @@ const Bot = (() => {
     !!document.querySelector('beyond-the-code')?.shadowRoot?.querySelector('.btc-overlay.is-open') ||
     /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') ||
     !!document.activeElement?.isContentEditable;
-  function routePoints() {
-    const compact = innerWidth < 1024;
-    const sz = size();
-    const minX = 14, maxX = Math.max(minX, innerWidth - sz + (compact ? 5 : -14)), span = maxX - minX;
+  function safeArea(sz = size(), compact = innerWidth < 1024) {
+    const minX = 14, maxX = Math.max(minX, innerWidth - sz + (compact ? 5 : -14));
     const topLow = topFloor(compact), topHigh = topCeiling(sz, compact);
-    const railX = State.section === 'home'
-      ? (compact ? maxX : minX + span * .54)
-      : (compact ? maxX : maxX - span * .03);
-    const driftX = compact ? 0 : (State.section === 'home' ? Math.min(18, span * .028) : Math.min(18, span * .02));
-    let tops;
-    if (State.section === 'home') {
-      const anchor = compact
-        ? Math.max(topLow + 4, Math.min(topHigh - 26, innerHeight * .30))
-        : Math.max(topLow + 20, Math.min(topHigh - 30, innerHeight * .61));
-      tops = [anchor, anchor + 54, anchor + 112, anchor + 54];
-    } else {
-      const lane = topHigh - topLow;
-      tops = [topLow, topLow + lane * .34, topLow + lane * .68, topHigh, topLow + lane * .45];
+    return { minX, maxX, topLow, topHigh, span: Math.max(1, maxX - minX), lane: Math.max(1, topHigh - topLow) };
+  }
+  // Roam the whole safe page — every column and row — not just a right-hand rail.
+  function routePoints() {
+    const a = safeArea();
+    const cols = innerWidth < 1024 ? 2 : 3, rows = 3, pts = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const fx = cols === 1 ? .5 : .14 + .72 * (c / (cols - 1));
+      const fy = rows === 1 ? .5 : .1 + .8 * (r / (rows - 1));
+      pts.push({ x: a.minX + a.span * fx, y: yForTop(clamp(a.topLow + a.lane * fy, a.topLow, a.topHigh), size()) });
     }
-    // Use the whole safe right-hand lane, not a tiny wobble around the top.
-    return tops.map((top, i) => ({
-      x: railX + (i % 2 === 0 ? -driftX * .35 : driftX),
-      y: yForTop(Math.min(topHigh, top), sz)
-    }));
+    return pts;
+  }
+  // A fresh random waypoint anywhere across width and height; sometimes down on the floor to walk.
+  function randomWaypoint() {
+    const a = safeArea(), sz = size();
+    const ground = !RM && Math.random() < .3;
+    const top = ground ? (innerHeight - sz - 6) : a.topLow + a.lane * (.06 + .88 * Math.random());
+    return { x: a.minX + a.span * (.05 + .9 * Math.random()), y: ground ? 0 : yForTop(clamp(top, a.topLow, a.topHigh), sz), ground };
+  }
+  function pickWaypoint(now) {
+    const w = randomWaypoint();
+    S.wpX = w.x; S.wpY = w.y; S.inTransit = true; S.walkMode = !!w.ground;
   }
   const THOUGHTS = [
-    "Take your time. I'll keep to the sidelines.",
+    "Take your time. I'll float over and have a look.",
     "Not sure where to start? Try PolicyPulse.",
     "The project previews are just below.",
     "Fancy a closer look? The notes are one click away.",
-    "I promise not to hover. I do have thrusters, though.",
-    "This bit's worth a proper look."
+    "Did you click that? I'm here if you need a hand.",
+    "This bit's worth a proper look.",
+    "I fly around and peek in. Poke me anytime.",
+    "Want to see something? Click anything — I'll react.",
+    "I'm keeping up. Ask me anything in chat too.",
+    "Let me walk you through this bit."
   ];
+  let thoughtAt = 0;
+  function nextThoughtLine() {
+    const fresh = THOUGHTS.filter(t => !said.has(t));
+    const pool = fresh.length ? fresh : THOUGHTS;
+    return pool[thoughtAt++ % pool.length];
+  }
   const SECTION_LINES = {
-    home: ["Welcome in. I'll keep out of the way.", "Roshan's work is the main event. I'm the small one on the left."],
+    home: ["Welcome in. I'll follow along and pop up now and then.", "Roshan's work is the main event. I'm just the little one in the corner."],
     about: ["Builder first, curious by default. That's Roshan.", "The chat knows the longer version, if you're curious."],
     now: ["Placement season. Four focused hours a day. Proper commitment.", "He's building projects and applying for roles at the moment."],
     skills: ["Python first. PyTorch next.", "Pick a skill to see what he's used in practice."],
@@ -2126,7 +2169,7 @@ const Bot = (() => {
   function startPlay(kind) {
     if (RM || S.sleeping || State.chatOpen || isBusy()) return false;
     const now = performance.now();
-    const times = { dance: 2300, walk: 2300, loop: 2000, spin: 1250, wave: 900, nod: 950, salute: 1250, point: 1500 };
+    const times = { dance: 2300, walk: 2300, loop: 2000, spin: 1250, wave: 900, nod: 950, salute: 1250, point: 1500, shrug: 1400, tilt: 1600, celebrate: 1500 };
     playKind = kind;
     playStart = now;
     playUntil = now + (times[kind] || 1200);
@@ -2147,7 +2190,10 @@ const Bot = (() => {
     else if (kind === 'nod') doGesture('nod');
     else if (kind === 'salute') doGesture('salute');
     else if (kind === 'point') doGesture('point');
-    nextPlay = now + 6500 + Math.random() * 4500;
+    else if (kind === 'shrug') doGesture('shrug');
+    else if (kind === 'tilt') doGesture('tilt');
+    else if (kind === 'celebrate') doGesture('celebrate');
+    nextPlay = now + 4200 + Math.random() * 4000;
     return true;
   }
   function say(text, o = {}) {
@@ -2155,10 +2201,9 @@ const Bot = (() => {
     const { ms, force = false, direct = false, m = 'happy', gesture, emote, cooldown } = o;
     const now = performance.now();
     if (!force) {
-      if (innerWidth < 1024 && !direct) return false;
       if (isBusy() || S.sleeping) return false;
-      if (now - lastSay < (cooldown ?? 6500)) return false;
-      if (!direct && said.has(text)) return false;
+      if (now - lastSay < (cooldown ?? 3200)) return false;
+      // no once-only silence: lines rotate and may repeat over time
     }
     said.add(text); lastSay = now;
     bubble.textContent = text; bubble.classList.add('show');
@@ -2211,31 +2256,17 @@ const Bot = (() => {
     const busyNow = isBusy();
     const minX = 14, maxX = Math.max(minX, W - sz + (W < 1024 ? 5 : -14));
     if (!S.sleeping) {
-      const points = routePoints();
       // The chat panel is the only thing that gets right of way.
       if (State.chatOpen && W >= 640) {
         S.targetX = clamp(W - 380 - 16 - sz - 6, minX, maxX);
         S.targetY = flightY() * .45;
         S.nextDecision = now + 900;
+        S.walkMode = false;
+      } else if (!S.inTransit) {
+        S.targetX = S.wpX; S.targetY = S.wpY;
+        if (now >= S.nextDecision) pickWaypoint(now);
       } else {
-        const point = points[S.route];
-        if (!S.inTransit) {
-          S.targetX = point.x; S.targetY = point.y;
-          if (now >= S.nextDecision) {
-            S.route = (S.route + 1) % points.length;
-            S.inTransit = true;
-          }
-        } else {
-          S.targetX = point.x; S.targetY = point.y;
-          if (Math.hypot(S.targetX - S.x, S.targetY - S.y) < 14) {
-            S.inTransit = false;
-            S.nextDecision = now + 1200 + Math.random() * 1600;
-            if (Math.random() < .2) {
-              const thought = THOUGHTS.find(t => !said.has(t));
-              if (thought && settled()) say(thought, { ms: 3000, m: 'think', cooldown: 12000 });
-            }
-          }
-        }
+        S.targetX = S.wpX; S.targetY = S.wpY;
       }
     } else {
       S.targetX = S.x; S.targetY = 0;
@@ -2273,7 +2304,7 @@ const Bot = (() => {
 
     // Cursor guidance: follow the reader's vertical position enough to feel alive,
     // but never chase the pointer or leave the safe rail.
-    if (!RM && playKind !== 'loop' && FINE && !busyNow && !S.sleeping && now - M.last < 1600) {
+    if (!RM && playKind !== 'loop' && !S.walkMode && FINE && !busyNow && !S.sleeping && now - M.last < 1600) {
       const compact = W < 1024;
       const cursorTop = clamp(M.y - sz * .55, topFloor(compact), topCeiling(sz, compact));
       S.targetY += (yForTop(cursorTop, sz) - S.targetY) * .34;
@@ -2284,6 +2315,16 @@ const Bot = (() => {
     if (W < 1024 && !RM) {
       // Keep the compact Bit below the fixed nav instead of clipping into it.
       S.targetY = Math.min(0, Math.max(S.targetY, 150 - innerHeight + 6 + sz * 1.3));
+    }
+
+    // arrival check against the real spring target (after cursor pull + clamp)
+    if (!RM && S.inTransit && !State.chatOpen && !S.sleeping && Math.hypot(S.targetX - S.x, S.targetY - S.y) < 16) {
+      S.inTransit = false; S.walkMode = false;
+      S.nextDecision = now + 900 + Math.random() * 1800;
+      if (Math.random() < .4) {
+        const thought = nextThoughtLine();
+        if (thought) say(thought, { ms: 3000, m: 'think', cooldown: 8000 });
+      }
     }
 
     if (RM) {
@@ -2317,7 +2358,7 @@ const Bot = (() => {
     const cursorPulse = (!RM && FINE && now - M.last < 220) ? clamp(Math.hypot(M.vx, M.vy), 0, 2) : 0;
     const thrust = RM ? .4 : clamp(.28 + speed / 520 + (now < S.boostUntil ? .18 : 0) + idleThrust + cursorPulse * .06, .28, 1);
     const bob = RM ? 0 : Math.sin(time * 1.8) * (S.sleeping ? 1.1 : 4) * (1 - clamp(speed / 420, 0, .72));
-    const wantDance = playKind === 'dance' ? 1 : 0, wantStep = playKind === 'walk' ? 1 : 0;
+    const wantDance = playKind === 'dance' ? 1 : 0, wantStep = (playKind === 'walk' || S.walkMode) ? 1 : 0;
     S.dance += (wantDance - S.dance) * (1 - Math.exp(-dt / 150));
     S.step += (wantStep - S.step) * (1 - Math.exp(-dt / 120));
     const danceBeat = RM ? 0 : Math.sin(time * 9.4) * S.dance;
@@ -2422,10 +2463,10 @@ const Bot = (() => {
     // safe rail, which read as "stuck"; the idle repertoire now keeps him moving.
     // occasional, quiet inner monologue — only when the page is still
     if (!S.sleeping && now > S.nextThought) {
-      S.nextThought = now + 24000 + Math.random() * 20000;
-      if (settled() && !isBusy() && Math.random() < .7) {
-        const thought = THOUGHTS.find(t => !said.has(t));
-        if (thought) say(thought, { ms: 3000, m: 'think', cooldown: 12000 });
+      S.nextThought = now + 11000 + Math.random() * 9000;
+      if (!isBusy() && Math.random() < .85) {
+        const thought = nextThoughtLine();
+        if (thought) say(thought, { ms: 3000, m: 'think', cooldown: 6000 });
       }
     }
     // cursor very close → one warm hello, then just attentive eyes
@@ -2442,6 +2483,45 @@ const Bot = (() => {
   });
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); svg.click(); } });
   addEventListener('pointerdown', e => { if (!svg.contains(e.target)) lookAt(e.clientX, e.clientY, 700); });
+  // Every click gets a reaction — Bit looks, moves over, emotes, gestures and says something, then settles.
+  const CLICK_LINES = [
+    "Ooh, that one. What's it doing?",
+    "Nice pick. Let me take a peek.",
+    "You clicked. I'm on it!",
+    "Got it. Anything in particular?",
+    "Oh, that's a fun one.",
+    "Sure thing. Watch this.",
+    "Careful, I like this part.",
+    "Tap received. Doing my bit."
+  ];
+  let clickAt = 0;
+  document.addEventListener('click', e => {
+    const target = e.target;
+    if (!target || (target.closest && target.closest('#bot'))) return;   // Bit handles its own clicks
+    const inChat = !!(target.closest && target.closest('#chat'));
+    const d = target.closest && target.closest('[data-bot]');
+    const interactive = target.closest && target.closest('a,button,[role="button"],input,select,textarea,label,.fchip,.step-btn,.cert-card');
+    const r = hoverReaction(d || interactive || target);
+    lookAt(e.clientX, e.clientY, 1000);
+    // fly over to the spot, standing off to the side so Bit doesn't cover it
+    if (!inChat && !RM) {
+      const sz = size(), a = safeArea();
+      const off = (clickAt % 2 === 0 ? -1 : 1) * (sz * .9 + 18);
+      S.wpX = clamp(e.clientX + off - sz / 2, a.minX, a.maxX);
+      S.wpY = yForTop(clamp(e.clientY - sz * .55, a.topLow, a.topHigh), sz);
+      S.inTransit = true; S.walkMode = false;
+      S.nextDecision = performance.now() + 4000;
+    }
+    const emote = r.emote || ['spark', 'heart', 'question'][clickAt % 3];
+    showEmote(emote, 1000);
+    doGesture(r.gesture);
+    setMood(r.m || 'curious', 1800);
+    if (!inChat) {
+      const line = (d && d.dataset && d.dataset.bot) ? d.dataset.bot : CLICK_LINES[clickAt % CLICK_LINES.length];
+      say(line, { force: true, ms: 2600, cooldown: 0, direct: true, m: r.m });
+    }
+    clickAt++;
+  });
   // sections
   const seen = new Set();
   let sectionCount = 0, lastSection = null;
@@ -2449,12 +2529,11 @@ const Bot = (() => {
     if (id !== lastSection) {
       lastSection = id;
       bubble.classList.remove('show');
-      S.inTransit = true;
-      S.route = (S.route + 1) % 5;
-      S.nextDecision = performance.now() + 500;
+      S.inTransit = false; S.walkMode = false;
+      S.nextDecision = performance.now() + 420;
       playKind = '';
       loopMotion = null;
-      nextPlay = performance.now() + 3200 + Math.random() * 2600;
+      nextPlay = performance.now() + 2600 + Math.random() * 2600;
     }
     if (!SECTION_LINES[id] || seen.has(id) || S.sleeping) return;
     const r = id === 'home' ? homeLine() : (SECTION_REACTIONS[id] || {});
@@ -2468,11 +2547,12 @@ const Bot = (() => {
       const line = id === 'home' ? r.text : SECTION_LINES[id].find(x => !said.has(x));
       if (!line) { seen.add(id); return; }
       lookAt(innerWidth / 2, innerHeight * .42, 1100);
-      // On compact screens Bit still reacts, but leaves the copy alone.
+      // On compact screens Bit still reacts AND speaks.
       if (innerWidth < 1024) {
         setMood(r.m || 'curious', 2200);
         if (r.gesture) doGesture(r.gesture);
         if (r.emote) showEmote(r.emote, 950);
+        say(line, { ms: 4200, m: r.m, cooldown: 4200 });
         seen.add(id); sectionCount++;
         return;
       }

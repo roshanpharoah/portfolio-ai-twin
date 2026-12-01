@@ -138,13 +138,13 @@ test("answers the work experience question", () => {
 test("answers the projects overview question", () => {
   const result = rag.answer("Which projects has he worked on?");
   expectSource(result, "projects");
-  expectText(result, "seven main things");
+  expectText(result, "ten main things");
 });
 
 test("answers the built and contributed question", () => {
   const result = rag.answer("What has he actually built and contributed to?");
   expectSource(result, "projects");
-  expectText(result, "seven main things");
+  expectText(result, "ten main things");
 });
 
 test("answers the goals and trade-offs question", () => {

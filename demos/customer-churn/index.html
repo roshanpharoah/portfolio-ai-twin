@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020617">
+  <meta name="description" content="Browser-native port of the customer-churn-tensorflow project: the real TensorFlow/Keras churn model running in pure JavaScript, no backend.">
+  <title>Customer Churn Prediction Demo | Roshan B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .form-grid + .form-grid { margin-top: .75rem; }
+    .group-title { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 1rem 0 .5rem; }
+    .probability { font-family: var(--mono); font-size: 2.1rem; font-weight: 700; color: var(--cyan); margin: .2rem 0; }
+    .meter { position: relative; height: 12px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; margin: .55rem 0 .35rem; }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #fbbf24 60%, #fb7185); border-radius: 999px; transition: width .5s ease; }
+    .meter-threshold { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.8); }
+    .meter-scale { display: flex; justify-content: space-between; color: var(--dim); font-size: .68rem; font-family: var(--mono); }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin-top: .8rem; }
+    .meta-grid .cell { border: 1px solid rgba(148,163,184,.14); border-radius: 12px; padding: .55rem .7rem; background: rgba(2,6,23,.35); }
+    .meta-grid dt { color: var(--dim); font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; }
+    .meta-grid dd { margin: .2rem 0 0; font-family: var(--mono); font-size: .85rem; }
+    .rec-list { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--muted); font-size: .8rem; }
+    .pill { display: inline-block; padding: .3rem .7rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .pill.is-risk { background: rgba(251,113,133,.16); color: #fb7185; border: 1px solid rgba(251,113,133,.4); }
+    .pill.is-safe { background: rgba(52,211,153,.14); color: #34d399; border: 1px solid rgba(52,211,153,.4); }
+  </style>
+</head>
+<body>
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="back-link" href="../../index.html#projects">← All projects</a>
+      <span class="demo-brand"><span class="status-dot"></span> Customer churn demo</span>
+      <a class="demo-source" href="https://github.com/roshanpharoah/customer-churn-tensorflow" target="_blank" rel="noopener">Source ↗</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <section class="demo-hero">
+      <p class="demo-kicker">// real TensorFlow model, pure-JS inference</p>
+      <h1>Churn risk, scored in your browser.</h1>
+      <p class="lede">A browser-native port of <strong>customer-churn-tensorflow</strong>: the actual trained Keras model (regularized variant, seed 42) and the fitted scikit-learn preprocessing, re-implemented in plain JavaScript. Score a customer profile, read the probability against the validation-tuned threshold (57.5%), and review transparent rule-based retention ideas. Nothing is uploaded; no backend, no API key.</p>
+      <div class="demo-actions">
+        <span class="badge good">real model weights</span>
+        <span class="badge">no backend</span>
+        <span class="badge">matches Python to ~1e-8</span>
+        <span class="badge warn">not a causal or adverse-action tool</span>
+      </div>
+    </section>
+
+    <div class="demo-grid sidebar">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Customer profile</h2>
+            <p class="panel-sub">All 19 model inputs, exactly as in the source app. Blank total charges are median-imputed.</p>
+          </div>
+          <span class="badge" id="formStatus">Ready</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:.8rem">
+          <button class="primary" id="highRiskExample" type="button">High-risk example</button>
+          <button id="lowRiskExample" type="button">Low-risk example</button>
+          <button id="resetForm" type="button">Reset</button>
+        </div>
+
+        <form id="churnForm" novalidate>
+          <p class="group-title">Customer</p>
+          <div class="form-grid">
+            <label class="field"><span>Gender</span>
+              <select name="gender"><option selected>Female</option><option>Male</option></select></label>
+            <label class="field"><span>Senior citizen</span>
+              <select name="SeniorCitizen"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
+            <label class="field"><span>Partner</span>
+              <select name="Partner"><option>Yes</option><option selected>No</option></select></label>
+            <label class="field"><span>Dependents</span>
+              <select name="Dependents"><option>Yes</option><option selected>No</option></select></label>
+          </div>
+
+          <p class="group-title">Account</p>
+          <div class="form-grid">
+            <label class="field"><span>Tenure (months)</span>
+              <input type="number" name="tenure" min="0" max="100" step="1" value="2" required></label>
+            <label class="field"><span>Contract</span>
+              <select name="Contract"><option selected>Month-to-month</option><option>One year</option><option>Two year</option></select></label>
+            <label class="field"><span>Paperless billing</span>
+              <select name="PaperlessBilling"><option selected>Yes</option><option>No</option></select></label>
+            <label class="field"><span>Payment method</span>
+              <select name="PaymentMethod"><option selected>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></label>
+          </div>
+
+          <p class="group-title">Services</p>
+          <div class="form-grid">
+            <label class="field"><span>Phone service</span>
+              <select name="PhoneService"><option selected>Yes</option><option>No</option></select></label>
+            <label class="field"><span>Multiple lines</span>
+              <select name="MultipleLines"><option>Yes</option><option selected>No</option><option>No phone service</option></select></label>
+            <label class="field"><span>Internet service</span>
+              <select name="InternetService"><option>DSL</option><option selected>Fiber optic</option><option>No</option></select></label>
+            <label class="field"><span>Online security</span>
+              <select name="OnlineSecurity"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+            <label class="field"><span>Online backup</span>
+              <select name="OnlineBackup"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+            <label class="field"><span>Device protection</span>
+              <select name="DeviceProtection"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+            <label class="field"><span>Tech support</span>
+              <select name="TechSupport"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+            <label class="field"><span>Streaming TV</span>
+              <select name="StreamingTV"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+            <label class="field"><span>Streaming movies</span>
+              <select name="StreamingMovies"><option>Yes</option><option selected>No</option><option>No internet service</option></select></label>
+          </div>
+
+          <p class="group-title">Charges (USD)</p>
+          <div class="form-grid">
+            <label class="field"><span>Monthly charges</span>
+              <input type="number" name="MonthlyCharges" min="0" step="0.01" value="70.70" required></label>
+            <label class="field"><span>Total charges <small class="muted">optional</small></span>
+              <input type="number" name="TotalCharges" min="0" step="0.01" value="151.65" placeholder="Leave blank if unknown"></label>
+          </div>
+
+          <div class="btn-row" style="margin-top:1rem">
+            <button class="primary" type="submit">Predict churn risk</button>
+          </div>
+          <p class="note">Shortcuts: <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> predict, <span class="kbd">Esc</span> clear result.</p>
+        </form>
+      </section>
+
+      <section class="panel" id="resultPanel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Churn risk</h2>
+            <p class="panel-sub">Probability vs. validation-tuned threshold.</p>
+          </div>
+          <span class="badge" id="resultBadge">not scored</span>
+        </div>
+
+        <div id="resultEmpty">
+          <p class="note">Click <strong>High-risk example</strong> or <strong>Low-risk example</strong>, then <strong>Predict churn risk</strong>. No setup needed; the model bundle loads locally.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
+            <span class="pill" id="resultLabel">—</span>
+            <span class="muted" style="font-size:.74rem" id="resultThreshold"></span>
+          </div>
+          <div class="probability" id="probabilityValue">—</div>
+          <div class="muted" style="font-size:.72rem;margin-top:-.2rem">churn probability</div>
+
+          <div class="meter" aria-hidden="true">
+            <div class="meter-fill" id="meterFill"></div>
+            <div class="meter-threshold" id="meterThreshold" style="left:57.5%"></div>
+          </div>
+          <div class="meter-scale"><span>0% no churn</span><span id="meterThresholdLabel">threshold</span><span>100% churn</span></div>
+
+          <p class="note" id="resultGuidance" style="margin-top:.8rem"></p>
+          <p class="note" id="resultExplanation"></p>
+
+          <dl class="meta-grid">
+            <div class="cell"><dt>Decision</dt><dd id="resultDecision">—</dd></div>
+            <div class="cell"><dt>Model</dt><dd id="resultModel">—</dd></div>
+            <div class="cell"><dt>Threshold</dt><dd id="resultThresholdValue">—</dd></div>
+            <div class="cell"><dt>Margin to threshold</dt><dd id="resultMargin">—</dd></div>
+          </dl>
+
+          <div style="margin-top:.9rem">
+            <h3 style="font-size:.85rem">Retention ideas to review</h3>
+            <ul class="rec-list" id="retentionList"></ul>
+            <p class="note">Transparent rule-based suggestions, not proof of cause or model feature importance. Review customer context before acting. This is a model estimate for prioritization, not a causal explanation or an adverse-action decision.</p>
+          </div>
+
+          <div class="btn-row" style="margin-top:.8rem">
+            <button id="copyResult" type="button">Copy result JSON</button>
+            <button id="downloadResult" type="button">Download result JSON</button>
+          </div>
+          <p class="note" id="actionFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:1rem">
+      <h2 class="panel-title">How it works</h2>
+      <p class="note">The source project trains a Keras MLP (45 encoded features → Dense 64 + ReLU + BatchNorm → Dense 32 + ReLU → sigmoid) on the IBM Telco Customer Churn dataset with class weights; preprocessing is median imputation + standardization for numeric features and most-frequent imputation + one-hot encoding for categoricals, fitted on the training split only. Unknown categorical values are ignored. The decision threshold 0.575 maximizes churn-class F1 on the validation split. The source repo serves the same model through FastAPI <span class="kbd">POST /predict</span>; this page ships the exported weights (<span class="kbd">model.json</span>) and a pure-JS forward pass, verified to match the Python model to ~1e-8. Held-out test (1,057 customers): 0.840 ROC-AUC, 75.8% accuracy, 0.613 churn-class F1 at threshold 0.575 (metrics from the source repo, reproduced in this build; the source test set is touched once for evaluation). Accuracy targets in the source README are reported honestly, including its miss.</p>
+      <p class="note" style="margin-top:.6rem">Run the full TensorFlow + FastAPI app: <a href="https://github.com/roshanpharoah/customer-churn-tensorflow" target="_blank" rel="noopener">github.com/roshanpharoah/customer-churn-tensorflow</a>.</p>
+    </section>
+
+    <p class="note">Browser-native simplified shell around the real exported model artifacts; the full app adds batch scoring, Swagger docs, Docker, CI, and its own dependency-free UI. Model output is for retention prioritization only. Dataset: IBM Telco Customer Churn (public, de-identified).</p>
+
+    <footer class="demo-footer">
+      <a href="../../index.html#projects">← Back to projects</a>
+      <span>Customer churn · TensorFlow model, pure-JS inference</span>
+    </footer>
+  </main>
+
+  <script src="../demo.js"></script>
+  <script src="churn-model.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const { $, toast, download } = window.Demo;
+      const ChurnModel = window.ChurnModel;
+
+      // Example profiles ported verbatim from the source project's web UI.
+      const EXAMPLES = {
+        high: {
+          gender: "Female", SeniorCitizen: 0, Partner: "No", Dependents: "No", tenure: 2,
+          PhoneService: "Yes", MultipleLines: "No", InternetService: "Fiber optic", OnlineSecurity: "No",
+          OnlineBackup: "No", DeviceProtection: "No", TechSupport: "No", StreamingTV: "No", StreamingMovies: "No",
+          Contract: "Month-to-month", PaperlessBilling: "Yes", PaymentMethod: "Electronic check",
+          MonthlyCharges: 70.7, TotalCharges: 151.65,
+        },
+        low: {
+          gender: "Female", SeniorCitizen: 0, Partner: "Yes", Dependents: "Yes", tenure: 69,
+          PhoneService: "Yes", MultipleLines: "Yes", InternetService: "Fiber optic", OnlineSecurity: "Yes",
+          OnlineBackup: "Yes", DeviceProtection: "Yes", TechSupport: "Yes", StreamingTV: "Yes", StreamingMovies: "Yes",
+          Contract: "Two year", PaperlessBilling: "No", PaymentMethod: "Credit card (automatic)",
+          MonthlyCharges: 113.25, TotalCharges: 7895.15,
+        },
+      };
+
+      const form = $("#churnForm");
+      let model = null;
+      let lastResult = null;
+
+      const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      const readForm = () => {
+        const data = new FormData(form);
+        const totalRaw = data.get("TotalCharges");
+        return {
+          gender: data.get("gender"),
+          SeniorCitizen: Number(data.get("SeniorCitizen")),
+          Partner: data.get("Partner"),
+          Dependents: data.get("Dependents"),
+          tenure: Number(data.get("tenure")),
+          PhoneService: data.get("PhoneService"),
+          MultipleLines: data.get("MultipleLines"),
+          InternetService: data.get("InternetService"),
+          OnlineSecurity: data.get("OnlineSecurity"),
+          OnlineBackup: data.get("OnlineBackup"),
+          DeviceProtection: data.get("DeviceProtection"),
+          TechSupport: data.get("TechSupport"),
+          StreamingTV: data.get("StreamingTV"),
+          StreamingMovies: data.get("StreamingMovies"),
+          Contract: data.get("Contract"),
+          PaperlessBilling: data.get("PaperlessBilling"),
+          PaymentMethod: data.get("PaymentMethod"),
+          MonthlyCharges: Number(data.get("MonthlyCharges")),
+          TotalCharges: totalRaw === "" ? null : Number(totalRaw),
+        };
+      };
+
+      const fillExample = (name) => {
+        const example = EXAMPLES[name];
+        if (!example) return;
+        for (const [key, value] of Object.entries(example)) {
+          const field = form.elements.namedItem(key);
+          if (field) field.value = String(value);
+        }
+        clearResult();
+        toast(`${name === "high" ? "High-risk" : "Low-risk"} example loaded`);
+      };
+
+      const clearResult = () => {
+        $("#result").hidden = true;
+        $("#resultEmpty").hidden = false;
+        $("#resultBadge").textContent = "not scored";
+        $("#actionFeedback").textContent = "";
+        lastResult = null;
+      };
+
+      const score = () => {
+        if (!model) { toast("Model still loading"); return; }
+        if (!form.reportValidity()) return;
+        const request = readForm();
+        const prediction = ChurnModel.predict(model, request);
+        const probability = prediction.churn_probability;
+        const threshold = prediction.threshold;
+        const isRisk = prediction.predicted_churn;
+        const percent = `${(probability * 100).toFixed(1)}%`;
+        const thresholdPercent = `${(threshold * 100).toFixed(1)}%`;
+        const marginPoints = `${(probability - threshold) * 100 >= 0 ? "+" : ""}${((probability - threshold) * 100).toFixed(1)} points`;
+
+        const body = {
+          predictions: [{ churn_probability: probability, predicted_label: prediction.predicted_label, predicted_churn: isRisk }],
+          count: 1,
+          threshold,
+          model_variant: prediction.model_variant,
+        };
+        lastResult = { request, response: body };
+
+        $("#resultEmpty").hidden = true;
+        $("#result").hidden = false;
+        $("#resultBadge").textContent = isRisk ? "churn risk" : "likely retained";
+        $("#resultBadge").className = `badge ${isRisk ? "bad" : "good"}`;
+
+        const label = $("#resultLabel");
+        label.textContent = isRisk ? "Churn risk" : "Likely retained";
+        label.className = `pill ${isRisk ? "is-risk" : "is-safe"}`;
+        $("#resultThreshold").textContent = `Flagged at ≥ ${thresholdPercent}`;
+        $("#probabilityValue").textContent = percent;
+        $("#resultDecision").textContent = prediction.predicted_label;
+        $("#resultModel").textContent = prediction.model_variant;
+        $("#resultThresholdValue").textContent = thresholdPercent;
+        $("#resultMargin").textContent = marginPoints;
+        $("#resultGuidance").textContent = isRisk
+          ? "Above the tuned threshold. Consider a retention review or a targeted offer."
+          : "Below the tuned threshold. Lower priority for retention outreach.";
+        $("#resultExplanation").textContent = isRisk
+          ? `${percent} churn probability is above the ${thresholdPercent} threshold, so the model flags Churn. This does not mean churn will definitely happen; it means prioritize review.`
+          : `${percent} churn probability is below the ${thresholdPercent} threshold, so the model flags No Churn. This does not guarantee retention; keep monitoring key changes.`;
+
+        $("#meterFill").style.width = `${Math.max(2, probability * 100)}%`;
+        $("#meterThreshold").style.left = `${Math.min(100, Math.max(0, threshold * 100))}%`;
+        $("#meterThresholdLabel").textContent = `threshold ${thresholdPercent}`;
+
+        $("#retentionList").innerHTML = ChurnModel.retentionSuggestions(request).map((item) => `<li>${esc(item)}</li>`).join("");
+        $("#actionFeedback").textContent = "";
+      };
+
+      const copyText = async (text, message) => {
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+          else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text; textarea.setAttribute("readonly", ""); textarea.style.position = "absolute"; textarea.style.left = "-9999px";
+            document.body.appendChild(textarea); textarea.select(); document.execCommand("copy"); textarea.remove();
+          }
+          $("#actionFeedback").textContent = message;
+        } catch {
+          $("#actionFeedback").textContent = "Could not copy automatically. Select the text and copy manually.";
+        }
+      };
+
+      form.addEventListener("submit", (event) => { event.preventDefault(); score(); });
+      form.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); score(); }
+      });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") clearResult(); });
+      $("#highRiskExample").addEventListener("click", () => fillExample("high"));
+      $("#lowRiskExample").addEventListener("click", () => fillExample("low"));
+      $("#resetForm").addEventListener("click", () => { form.reset(); clearResult(); });
+      $("#copyResult").addEventListener("click", () => { if (lastResult) copyText(JSON.stringify(lastResult.response, null, 2), "Copied result JSON."); });
+      $("#downloadResult").addEventListener("click", () => {
+        if (!lastResult) return;
+        download("churn-prediction.json", JSON.stringify(lastResult.response, null, 2), "application/json");
+        $("#actionFeedback").textContent = "Downloaded churn-prediction.json.";
+      });
+
+      const updateStatus = () => { $("#formStatus").textContent = model ? "model loaded" : "loading…"; };
+
+      fetch("model.json")
+        .then((response) => { if (!response.ok) throw new Error("model.json failed to load"); return response.json(); })
+        .then((data) => { model = data; updateStatus(); score(); })
+        .catch((error) => { $("#formStatus").textContent = "model error"; $("#resultBadge").textContent = "error"; console.error(error); toast("Could not load model.json"); });
+    })();
+  </script>
+</body>
+</html>

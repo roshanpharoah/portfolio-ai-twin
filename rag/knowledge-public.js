@@ -334,20 +334,24 @@
       "related_entities": [
         "AI Library Management System",
         "PolicyPulse",
-        "Synthetic Data Platform"
+        "Synthetic Data Platform",
+        "ResumeForge",
+        "LiveLens",
+        "Paperwork",
+        "Customer Churn"
       ],
       "id": "projects",
       "title": "Projects overview",
       "category": "projects",
       "subcategory": "overview",
       "sec": "projects",
-      "kw": "projects built portfolio work made create make apps list all showcase best",
+      "kw": "projects built portfolio work made create make apps list all showcase best resumeforge livelens paperwork churn tensorflow",
       "retrieval_tags": [
         "projects",
         "portfolio",
         "overview"
       ],
-      "text": "I've built seven main things: an AI-powered library platform with 10 deep-learning modules, PolicyPulse for scholarships, a synthetic data platform, a plant-disease vision prototype, a timetable and absence manager, a bus tracker with QR attendance, and an emotion-driven activity launcher. The library platform is the flagship.",
+      "text": "I've built ten main things: an AI-powered library platform with 10 deep-learning modules, ResumeForge for truthful ATS resume analysis, PolicyPulse for scholarships, a synthetic data platform, a plant-disease vision prototype, a timetable and absence manager, a bus tracker with QR attendance, an emotion-driven activity launcher, LiveLens (Paperwork) for real-time visual document intelligence, and a TensorFlow customer churn classifier. The library platform is the flagship.",
       "next": [
         "Tell me about the library project",
         "Tell me about PolicyPulse",
@@ -1434,6 +1438,93 @@
       "next": [
         "Tell me about the library project",
         "Tell me about PolicyPulse"
+      ]
+    },
+    {
+      "source": "Roshan's portfolio notes",
+      "source_type": "curated_note",
+      "evidence_type": "user_confirmed",
+      "created_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "event_date": null,
+      "valid_from": null,
+      "valid_until": null,
+      "status": "current",
+      "confidence": "high",
+      "sensitivity": "public",
+      "is_current": true,
+      "supersedes": null,
+      "public": true,
+      "related_entities": [
+        "PaddleOCR",
+        "RapidOCR",
+        "OpenCV",
+        "FastAPI",
+        "React",
+        "SQLite",
+        "Paperwork"
+      ],
+      "id": "livelens",
+      "title": "LiveLens (Paperwork)",
+      "category": "projects",
+      "subcategory": "computer-vision",
+      "sec": "projects",
+      "kw": "livelens paperwork visual document intelligence ocr receipts receipt ledger handwriting seating chart notice paddleocr rapidocr easyocr tesseract fastapi opencv react typescript vite sqlite campus roll number match arithmetic validation confidence csv json cpu offline live scanner camera history dedup",
+      "retrieval_tags": [
+        "livelens",
+        "paperwork",
+        "ocr",
+        "document-intelligence",
+        "receipts",
+        "campus"
+      ],
+      "text": "LiveLens, whose app is named Paperwork (source repo github.com/roshanpharoah/livelens), is real-time visual document intelligence. Receipts, handwritten and printed ledgers, campus seating charts, and notices become confidence-scored structured JSON. A CPU-first shared CV pipeline does safe decode, EXIF orientation, document-quad detection, perspective warp, shadow and glare reduction, contrast, sharpening, OCR, layout reconstruction, normalization, validation, and overlay mapping. OCR engine registry: PaddleOCR primary, RapidOCR ONNX fallback, optional EasyOCR and Tesseract. Commerce mode extracts shop, date, line items, tax, discount, round_off, total with independent arithmetic checks; campus mode extracts roll number, registration, name, room, seat, subject, date and supports exact and partial roll matching (Match Found, Partial Match, Not Found). Missing values stay null shown as Unknown; no value is invented; no cloud API, GPU, paid service, or fabricated output required. FastAPI backend, React 18 TypeScript Vite dashboard with live camera, SQLite persistence with content and perceptual hash dedup, human verification, CSV and JSON export. Browser-native demo on this site ships real app screenshots, generated synthetic samples, and a faithful port of its validation logic; full app needs its Python backend.",
+      "next": [
+        "Tell me about the library project",
+        "How does this chat work?"
+      ]
+    },
+    {
+      "source": "Roshan's portfolio notes",
+      "source_type": "curated_note",
+      "evidence_type": "user_confirmed",
+      "created_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "event_date": null,
+      "valid_from": null,
+      "valid_until": null,
+      "status": "current",
+      "confidence": "high",
+      "sensitivity": "public",
+      "is_current": true,
+      "supersedes": null,
+      "public": true,
+      "related_entities": [
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "FastAPI",
+        "Docker",
+        "IBM Telco Customer Churn"
+      ],
+      "id": "churn",
+      "title": "Customer Churn Prediction with TensorFlow",
+      "category": "projects",
+      "subcategory": "machine-learning",
+      "sec": "projects",
+      "kw": "customer churn tensorflow keras mlp scikit-learn sklearn preprocessing one-hot standardization median imputation class weights fastapi docker ci github actions telco ibm dataset retention roc-auc f1 threshold browser-native pure js port",
+      "retrieval_tags": [
+        "churn",
+        "tensorflow",
+        "keras",
+        "fastapi",
+        "mlp",
+        "retention"
+      ],
+      "text": "Customer Churn Prediction with TensorFlow (source repo github.com/roshanpharoah/customer-churn-tensorflow) is an end-to-end leakage-safe churn classifier on the public IBM Telco Customer Churn dataset (7,043 customers, 19 model inputs, 26.5% churn). Scikit-learn preprocessing is fitted on the training split only: median imputation plus standardization for numeric features, most-frequent imputation plus one-hot for categoricals, unknown categories ignored. A Keras MLP 45 to 64 ReLU BatchNorm Dropout to 32 ReLU Dropout to 1 sigmoid uses class weights, early stopping, LR reduction, checkpointing; best variant regularized, seed 42. Stratified 70/15/15 split; model selection and decision-threshold tuning on validation only; test evaluated once. Decision threshold 0.575 maximizes churn-class F1. Held-out test (1,057 customers): ROC-AUC 0.8403, accuracy 0.7578, churn F1 0.6133, precision 0.5314, recall 0.7250; source honestly reports accuracy target 0.85 miss and no calibration claim. FastAPI service GET /health POST /predict plus a dependency-free web UI, Docker, CI; probabilities are not causal and not for adverse-action decisions. Browser-native demo on this site runs the actual exported Keras weights and fitted preprocessor in pure JavaScript, matching Python to ~1e-8; full app needs Python and a trained artifact.",
+      "next": [
+        "Tell me about LiveLens",
+        "What is your tech stack?"
       ]
     }
   ]

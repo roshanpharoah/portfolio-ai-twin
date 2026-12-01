@@ -26,7 +26,7 @@ The orbit story is the **◎ Orbit story** button in the hero and the **◎ Orbi
 - `game/`: a self-contained Three.js endless flyer at `game/index.html`. All geometry, labels, textures, and audio are generated in code; Three.js r170 is vendored locally, so the game needs no CDN or build step.
 - `game/boot.js`: checks WebGL 2 and dynamically imports the engine. The main portfolio never downloads Three.js or opens a WebGL context.
 - `game/config.js`: the tuning file for speed, difficulty, scoring, skills, spawning, and quality presets.
-- `demos/`: eight standalone browser-native project demos. Each page uses plain HTML, CSS, and JavaScript, needs no backend or API key, and links back to the Projects grid.
+- `demos/`: ten standalone browser-native project demos. Each page uses plain HTML, CSS, and JavaScript, needs no backend or API key, and links back to the Projects grid.
 - `articles/index.html`: the optional standalone Live AI and Tech Shelf. It is reachable from the compact `AI Shelf` action in the top nav but stays out of the page flow so the portfolio remains the focus.
 - `articles.js`: the shelf logic. It reads free, keyless Hacker News and DEV Community feeds, filters AI and tech, caches for 15 minutes, and falls back to a static reading list.
 - `playground/`: the Curiosity Lab experiments, responsive styles, and a page-specific snowfall atmosphere with a pause control and reduced-motion support.
@@ -67,10 +67,12 @@ Every project card has a **Play demo** action. The demos live under `demos/` and
 | `demos/timetable/index.html` | A generated week plus an absence-cover plan and CSV export |
 | `demos/bus-tracker/index.html` | A moving route simulation, next-stop ETAs and a QR-style boarding validator |
 | `demos/emotion-launcher/index.html` | Lexicon-based mood readout and an adaptive Snake round |
+| `demos/livelens/index.html` | LiveLens (Paperwork): real app screenshots, generated synthetic samples, and a faithful port of arithmetic validation + campus roll matching |
+| `demos/customer-churn/index.html` | Customer churn: the actual trained TensorFlow/Keras model + fitted preprocessor re-implemented in pure JavaScript, matching Python to ~1e-8 |
 
 The demos deliberately label what they are and what they are not. The plant demo does not claim to run a trained vision model, the bus demo does not claim real GPS, and the ResumeForge demo is a simplified ATS check rather than the full product.
 
-Source links appear on the cards for the repositories that are published: ResumeForge, PolicyPulse, SynthForge and the timetable engine. The library, plant, bus and emotion projects do not have public repositories yet, so their cards show a muted **Source not public** label instead of a broken or invented link.
+Source links appear on the cards for the repositories that are published: ResumeForge, PolicyPulse, SynthForge, the timetable engine, LiveLens (Paperwork) and Customer Churn Prediction with TensorFlow. The library, plant, bus and emotion projects do not have public repositories yet, so their cards show a muted **Source not public** label instead of a broken or invented link.
 
 ## ResumeForge full app
 
